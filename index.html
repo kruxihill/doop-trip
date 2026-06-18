@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doop — CZ & SK July 2026</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f7f5f0; color: #1a1a1a; }
+
+  .hero { background: #1a1a1a; color: #fff; padding: 3rem 2.5rem 2.5rem; }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #888; margin-bottom: 0.6rem; }
+  .hero h1 { font-size: 2.8rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .hero-sub { margin-top: 0.6rem; font-size: 1rem; color: #aaa; }
+  .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.2rem; }
+  .hero-tag { font-size: 11px; padding: 4px 10px; border-radius: 20px; border: 1px solid #333; color: #999; }
+
+  #map { width: 100%; height: 420px; border-bottom: 1px solid #e0ddd7; }
+
+  .content { max-width: 1100px; margin: 0 auto; padding: 2.5rem 2rem; }
+
+  .section-header { display: flex; align-items: center; gap: 12px; margin: 2.5rem 0 1.2rem; }
+  .section-header h2 { font-size: 1rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #555; }
+  .section-line { flex: 1; height: 1px; background: #e0ddd7; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+
+  .card { background: #fff; border: 1px solid #e8e4dc; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.15s; }
+  .card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+
+  .card-img { width: 100%; height: 160px; object-fit: cover; background: #f0ece4; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+  .card-img.folk    { background: linear-gradient(135deg, #e8e0f7 0%, #d4c8f0 100%); color: #6b52c4; }
+  .card-img.music   { background: linear-gradient(135deg, #d4f0e8 0%, #a8dfc8 100%); color: #0f7a5a; }
+  .card-img.cold-war{ background: linear-gradient(135deg, #f0e8d4 0%, #ddd0b0 100%); color: #7a5a0f; }
+  .card-img.spa     { background: linear-gradient(135deg, #f0e8e8 0%, #ddc8c8 100%); color: #7a2f2f; }
+  .card-img.industrial { background: linear-gradient(135deg, #e8e8e8 0%, #cccccc 100%); color: #444; }
+  .card-img.mining  { background: linear-gradient(135deg, #e8f0d4 0%, #c8dda8 100%); color: #3a5f0f; }
+  .card-img.ghost   { background: linear-gradient(135deg, #d4e8f0 0%, #a8c8df 100%); color: #0f4a6f; }
+
+  .card-body { padding: 1rem 1.1rem 1.1rem; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .card-title { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+  .badge { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .badge.folk     { background: #ede8fb; color: #5a3bbf; }
+  .badge.music    { background: #d4f0e8; color: #0c6b4e; }
+  .badge.cold-war { background: #fef0d4; color: #8a5a00; }
+  .badge.spa      { background: #fde8e8; color: #8a2020; }
+  .badge.industrial { background: #ebebeb; color: #3a3a3a; }
+  .badge.mining   { background: #e8f0d4; color: #3a5f0f; }
+  .badge.ghost    { background: #d4eaf5; color: #0f4a6f; }
+
+  .card-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px; color: #888; }
+  .meta-item { display: flex; align-items: center; gap: 4px; }
+  .card-desc { font-size: 13px; line-height: 1.6; color: #555; flex: 1; }
+  .card-footer { margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  .btn-maps { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: #1a1a1a; text-decoration: none; background: #f0ece4; border: 1px solid #ddd8d0; border-radius: 8px; padding: 5px 12px; transition: background 0.12s; }
+  .btn-maps:hover { background: #e8e4dc; }
+  .btn-maps svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+  .pill-date { font-size: 11px; font-weight: 500; color: #fff; padding: 3px 9px; border-radius: 20px; }
+  .pill-date.folk     { background: #7b5dd4; }
+  .pill-date.music    { background: #1a9e72; }
+  .pill-date.cold-war { background: #c47c0f; }
+  .pill-date.conflict { background: #d43030; }
+
+  .conflict-note { font-size: 11px; color: #c43030; display: flex; align-items: center; gap: 4px; }
+  .new-note { font-size: 11px; color: #1a9e72; }
+
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #666; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2rem; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-eyebrow">Van trip · Summer 2026</p>
+  <h1>Doop<br>Czech Republic → Slovakia</h1>
+  <p class="hero-sub">July 9 – 17, 2026 · Folk festivals · Abandoned places · Cold War ruins</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Czech Republic</span>
+    <span class="hero-tag">Slovakia</span>
+    <span class="hero-tag">Van life</span>
+    <span class="hero-tag">Urbex</span>
+    <span class="hero-tag">Folk festivals</span>
+    <span class="hero-tag">Cold War</span>
+  </div>
+</div>
+
+<div id="map"></div>
+
+<div class="content">
+
+  <div class="legend">
+    <span class="legend-item"><span class="legend-dot" style="background:#7b5dd4"></span> Folk festival</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#1a9e72"></span> Music / industrial festival</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#c47c0f"></span> Cold War / military</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#d43030"></span> Abandoned / industrial</span>
+    <span class="legend-item"><span class="legend-dot" style="background:#0f4a6f"></span> Ghost town / ruins</span>
+  </div>
+
+  <!-- CZECH REPUBLIC - FESTIVALS -->
+  <div class="section-header">
+    <h2>🇨🇿 Czech Republic — Festivals</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-img folk">🎭</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Klatovy International Folklore Festival</span>
+          <span class="badge folk">Folk</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📅 July 9, 2026</span>
+          <span class="meta-item">📍 Klatovy, West Bohemia</span>
+          <span class="meta-item">🎟 Free</span>
+        </div>
+        <p class="card-desc">15+ folklore dance performances from international groups in the town square, celebrating the traditions of the Šumava region. Craft market and food stalls.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Klatovy+náměstí+Czech+Republic" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+          <span class="pill-date folk">Jul 9</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img folk">🫐</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Borůvkobraní v Borovanech</span>
+          <span class="badge folk">Folk</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📅 July 11–12, 2026</span>
+          <span class="meta-item">📍 Borovany, South Bohemia</span>
+          <span class="meta-item">🎟 200 CZK (~€8)</span>
+        </div>
+        <p class="card-desc">Annual blueberry harvest festival in the monastery courtyard. Craft market, folk music, jesters, African drum workshops, knedlík eating competition, blueberry seedling sales.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Borovany+klášter+Czech+Republic" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+          <span class="pill-date conflict">Jul 11–12</span>
+          <span class="conflict-note">⚠ clashes with Bačovské dni</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img folk">🎪</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Prague Folklore Days</span>
+          <span class="badge folk">Folk</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📅 July 16–19, 2026</span>
+          <span class="meta-item">📍 Old Town Square, Prague</span>
+          <span class="meta-item">🎟 Free</span>
+        </div>
+        <p class="card-desc">The largest folk dance event in Central Europe — ~50 ensembles from Europe, Africa and Asia performing on outdoor stages, ending with a grand costume parade around Old Town.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Prague+Old+Town+Square" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+          <span class="pill-date folk">Jul 16–19</span>
+          <span class="new-note">★ new suggestion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img music">🏭</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Colours of Ostrava</span>
+          <span class="badge music">Music</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📅 July 15–18, 2026</span>
+          <span class="meta-item">📍 Dolní Vítkovice, Ostrava</span>
+          <span class="meta-item">🎟 Ticketed</span>
+        </div>
+        <p class="card-desc">International music festival held inside a decommissioned steelworks — 18 stages among gasometers, blast furnaces and smokestacks. Lorde, Twenty One Pilots, The Libertines, Moby. The venue alone is worth it.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Dolní+Vítkovice+Ostrava" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+          <span class="pill-date music">Jul 15–18</span>
+          <span class="new-note">★ new suggestion</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CZECH REPUBLIC - ABANDONED -->
+  <div class="section-header">
+    <h2>🇨🇿 Czech Republic — Abandoned & Cold War</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-img cold-war">☢️</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">JAVOR 51 — Atom Museum</span>
+          <span class="badge cold-war">Nuclear bunker</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📍 Near Míšov, West Bohemia</span>
+          <span class="meta-item">🎟 Ticketed tours</span>
+        </div>
+        <p class="card-desc">The most secret site in former Czechoslovakia — a Soviet nuclear warhead storage bunker, 1968–1991. Housed Scud, Luna and Tochka missile warheads capable of hitting West German cities. Now open as the only Monolith-type nuclear bunker in the world you can walk through. Near Klatovy — perfect pair for Jul 9.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=JAVOR+51+Mísov+Czech+Republic" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img industrial">🌉</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Borovsko Bridge ("Hitler's Bridge")</span>
+          <span class="badge industrial">WWII ruin</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📍 Borovsko, Central Bohemia</span>
+          <span class="meta-item">⚠ Reservoir access</span>
+        </div>
+        <p class="card-desc">An enormous unfinished Nazi-era highway viaduct (~100m tall), built 1939 as part of the Reichsautobahn Vienna–Breslau. Construction halted after the assassination of Reinhard Heydrich. Completed under communism, then abandoned. Since 1976, partially submerged in the Želivka Reservoir.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Borovsko+Bridge+Czech+Republic" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img ghost">🏚</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Boží Dar — Soviet Ghost Town, Milovice</span>
+          <span class="badge ghost">Soviet ruins</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📍 Milovice nad Labem, Central Bohemia</span>
+          <span class="meta-item">~50km east of Prague</span>
+        </div>
+        <p class="card-desc">A sealed Soviet city-within-a-city built after the 1968 invasion — home to ~100,000 soldiers and families, completely forbidden to Czechs. The Soviets closed the local sewage plant to hide their population size. Last troops left 1991. Forest is slowly reclaiming the apartment blocks. Dog walkers still find munitions.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Boží+Dar+Milovice+Czech+Republic" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img ghost">🧱</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Sídliště Plouženice — Ralsko Military Zone</span>
+          <span class="badge ghost">Soviet ruins</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📍 Near Mimoň, North Bohemia</span>
+          <span class="meta-item">⚠ Some areas restricted</span>
+        </div>
+        <p class="card-desc">Part of the vast Ralsko forbidden military zone — cleared of Czech civilians in 1950, used by Soviet forces until 1991. Soviet-built panelák apartment blocks in forest, alongside vanished villages, ghost chapels and military infrastructure. Part of the "Zaniklé Ralsko" heritage documentation project.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Sídliště+Plouženice+Ralsko" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SLOVAKIA -->
+  <div class="section-header">
+    <h2>🇸🇰 Slovakia — Festivals</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-img folk">🐑</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">25. Bačovské dni</span>
+          <span class="badge folk">Folk</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📅 July 11–12, 2026</span>
+          <span class="meta-item">📍 Malatiná, Orava region</span>
+        </div>
+        <p class="card-desc">25th jubilee international shepherd (Vlach) culture festival, under Presidential patronage. Lamb beauty competition, sheep milk products, international folk ensembles, outdoor theatre, violin-making exhibition. Closing concert by Kandráčovci — Slovakia's most beloved folk band.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Malatiná+Orava+Slovakia" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+          <span class="pill-date conflict">Jul 11–12</span>
+          <span class="conflict-note">⚠ clashes with Borovany</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-header">
+    <h2>🇸🇰 Slovakia — Abandoned & Cold War</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-img cold-war">📡</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Devínska Kobyla — Missile Base</span>
+          <span class="badge cold-war">Cold War</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📍 Bratislava (highest peak)</span>
+          <span class="meta-item">⚠ Officially restricted</span>
+        </div>
+        <p class="card-desc">The highest peak in Bratislava (514m), topped by an abandoned Soviet anti-aircraft radar and missile defence station. Officially off-limits. Trails approach the summit with views into Austria. Near the Austrian border.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Former+anti-aircraft+missile+base+Devínska+Kobyla" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img industrial">🏭</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Istrochem — Abandoned Chemical Plant</span>
+          <span class="badge industrial">Industrial</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📍 NE Bratislava · 48.183°N 17.148°E</span>
+          <span class="meta-item">⚠ Private land / contamination</span>
+        </div>
+        <p class="card-desc">120-hectare abandoned chemical plant — the largest brownfield in Bratislava. Originally a Nobel explosives factory, later producing industrial chemicals. Massive decaying architecture on the northeastern edge of the city. Cleanup ongoing but largely untouched.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=48.183,17.148" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+          <span class="new-note">★ new suggestion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img spa">🛁</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Korytnica Spa — Abandoned</span>
+          <span class="badge spa">Ruin</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📍 Near Ružomberok, Central Slovakia</span>
+          <span class="meta-item">🎟 Free access (unofficial)</span>
+        </div>
+        <p class="card-desc">A once-elegant Carpathian spa complex, healing visitors since the 16th century, decaying since 2003. Multiple treatment buildings and guest facilities swallowed by forest. Freely walkable (~2hrs). Budget accommodation nearby at Vila Martin from ~€15/person. On the route toward Orava.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Korytnica+Spa+Slovakia" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+          <span class="new-note">★ new suggestion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img mining">⛏</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Banská Štiavnica Mining Ruins</span>
+          <span class="badge mining">Industrial heritage</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📍 Central Slovakia · UNESCO</span>
+          <span class="meta-item">🎟 Some tunnels ticketed</span>
+        </div>
+        <p class="card-desc">Medieval silver-mining city with vast underground tunnel networks, ruined processing plants and flooded mine shafts stretching across the hills. UNESCO World Heritage Site. Some tunnels open for tours, others explorable. Striking mining-era architecture throughout the entire town.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Banská+Štiavnica+Slovakia" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+          <span class="new-note">★ new suggestion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img industrial">🔨</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Medený Hámor — Copper Works</span>
+          <span class="badge industrial">Industrial</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📍 Banská Bystrica, Central Slovakia</span>
+        </div>
+        <p class="card-desc">Abandoned copper-hammering industrial heritage site on the edge of Banská Bystrica. Caught between active ruin and partial restoration — photogenic valley setting with crumbling mill buildings along the stream. Combine with Banská Štiavnica on the same day.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Medený+Hámor+Banská+Bystrica" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+          <span class="new-note">★ new suggestion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img ghost">🌊</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Starina Reservoir Ghost Villages</span>
+          <span class="badge ghost">Submerged ruins</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📍 Northeast Slovakia</span>
+          <span class="meta-item">⚠ Water-level dependent</span>
+        </div>
+        <p class="card-desc">Multiple villages cleared and flooded for a drinking-water reservoir. In dry summers, ruins surface: cemeteries, foundations, church walls emerging from the water. One of the most haunting landscape sights in Slovakia — bring a drone if you have one.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=Starina+Reservoir+Slovakia" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+          <span class="new-note">★ new suggestion</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img industrial">☣️</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="card-title">Chemko Strážske — PCB Factory</span>
+          <span class="badge industrial">Industrial</span>
+        </div>
+        <div class="card-meta">
+          <span class="meta-item">📍 Strážske, East Slovakia · 48.87°N 21.82°E</span>
+          <span class="meta-item">⚠ Do not enter — contaminated</span>
+        </div>
+        <p class="card-desc">Chemical factory that produced PCBs until 1984, contaminating East Slovakia's rivers and the Zemplínska šírava reservoir for decades. Visually striking brutalist complex. Observe from the perimeter only — the contamination is serious. In East Slovakia, close to Starina.</p>
+        <div class="card-footer">
+          <a class="btn-maps" href="https://maps.google.com/?q=48.87,21.82" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Open in Maps
+          </a>
+          <span class="new-note">★ new suggestion</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 3rem; padding: 1.5rem; background: #fff; border: 1px solid #e8e4dc; border-radius: 12px;">
+    <p style="font-size: 12px; color: #888; line-height: 1.7;">
+      <strong style="color:#555">⚠ Access notes:</strong> Several sites on this list are on private land or in restricted/contaminated areas. Always check access rules before visiting, especially Chemko Strážske (serious PCB contamination — perimeter only), Devínska Kobyla (officially restricted summit), and Istrochem Bratislava (private brownfield). Korytnica Spa and Ralsko sites are generally freely walkable but entrance is technically unofficial. JAVOR 51 is fully open as a ticketed museum.
+    </p>
+  </div>
+
+  <p style="margin-top: 2rem; font-size: 11px; color: #bbb; text-align: center; padding-bottom: 2rem;">Made with Claude Code · Doop Van Trip 2026</p>
+
+</div>
+
+<script>
+const map = L.map('map').setView([49.3, 17.5], 6);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; OpenStreetMap &copy; CartoDB',
+  maxZoom: 19
+}).addTo(map);
+
+function makeIcon(color, emoji) {
+  return L.divIcon({
+    html: `<div style="background:${color};color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,0.25);border:2px solid #fff;">${emoji}</div>`,
+    className: '',
+    iconSize: [32, 32],
+    iconAnchor: [16, 16]
+  });
+}
+
+const folk    = (e) => makeIcon('#7b5dd4', e || '🎭');
+const music   = (e) => makeIcon('#1a9e72', e || '🎵');
+const coldwar = (e) => makeIcon('#c47c0f', e || '☢');
+const ruin    = (e) => makeIcon('#d43030', e || '🏚');
+const indust  = (e) => makeIcon('#555', e || '🏭');
+const ghost   = (e) => makeIcon('#0f4a6f', e || '👻');
+
+const stops = [
+  { latlng: [49.3956, 13.2953], icon: folk('🎭'), name: 'Klatovy Folklore Festival', date: 'Jul 9', url: 'https://maps.google.com/?q=Klatovy+Czech+Republic' },
+  { latlng: [49.6263, 13.7077], icon: coldwar('☢'), name: 'JAVOR 51 — Atom Museum', date: null, url: 'https://maps.google.com/?q=JAVOR+51+Mísov' },
+  { latlng: [48.8962, 14.6384], icon: folk('🫐'), name: 'Borůvkobraní — Borovany', date: 'Jul 11–12', url: 'https://maps.google.com/?q=Borovany+klášter' },
+  { latlng: [49.6993, 15.1017], icon: indust('🌉'), name: 'Borovsko Bridge', date: null, url: 'https://maps.google.com/?q=Borovsko+Bridge' },
+  { latlng: [50.2420, 14.9180], icon: ghost('🏚'), name: 'Boží Dar — Soviet Ghost Town', date: null, url: 'https://maps.google.com/?q=Boží+Dar+Milovice' },
+  { latlng: [50.6294, 14.7435], icon: ghost('🧱'), name: 'Sídliště Plouženice — Ralsko', date: null, url: 'https://maps.google.com/?q=Sídliště+Plouženice' },
+  { latlng: [50.0875, 14.4213], icon: folk('🎪'), name: 'Prague Folklore Days', date: 'Jul 16–19', url: 'https://maps.google.com/?q=Prague+Old+Town+Square' },
+  { latlng: [49.8175, 18.1622], icon: music('🏭'), name: 'Colours of Ostrava', date: 'Jul 15–18', url: 'https://maps.google.com/?q=Dolní+Vítkovice+Ostrava' },
+  { latlng: [48.1850, 16.9800], icon: coldwar('📡'), name: 'Devínska Kobyla — Missile Base', date: null, url: 'https://maps.google.com/?q=Devínska+Kobyla' },
+  { latlng: [48.1830, 17.1480], icon: indust('🏭'), name: 'Istrochem Bratislava', date: null, url: 'https://maps.google.com/?q=48.183,17.148' },
+  { latlng: [48.8833, 19.3000], icon: ruin('🛁'), name: 'Korytnica Spa — Abandoned', date: null, url: 'https://maps.google.com/?q=Korytnica+Spa+Slovakia' },
+  { latlng: [49.3500, 19.3500], icon: folk('🐑'), name: 'Bačovské dni — Malatiná', date: 'Jul 11–12', url: 'https://maps.google.com/?q=Malatiná+Orava' },
+  { latlng: [48.4600, 18.8930], icon: makeIcon('#3a5f0f','⛏'), name: 'Banská Štiavnica Mining Ruins', date: null, url: 'https://maps.google.com/?q=Banská+Štiavnica' },
+  { latlng: [48.7300, 19.1700], icon: indust('🔨'), name: 'Medený Hámor — Copper Works', date: null, url: 'https://maps.google.com/?q=Medený+Hámor+Banská+Bystrica' },
+  { latlng: [49.0500, 22.0700], icon: ghost('🌊'), name: 'Starina Reservoir Ghost Villages', date: null, url: 'https://maps.google.com/?q=Starina+Reservoir+Slovakia' },
+  { latlng: [48.8700, 21.8200], icon: indust('☣'), name: 'Chemko Strážske — PCB Factory', date: null, url: 'https://maps.google.com/?q=48.87,21.82' },
+];
+
+stops.forEach((s, i) => {
+  const num = i + 1;
+  const marker = L.marker(s.latlng, { icon: s.icon }).addTo(map);
+  marker.bindPopup(`
+    <div style="font-family:-apple-system,sans-serif;min-width:180px">
+      <strong style="font-size:13px">${s.name}</strong>
+      ${s.date ? `<br><span style="font-size:11px;color:#888">${s.date}</span>` : ''}
+      <br><a href="${s.url}" target="_blank" style="font-size:11px;color:#7b5dd4">Open in Maps →</a>
+    </div>
+  `);
+});
+</script>
+
+</body>
+</html>
