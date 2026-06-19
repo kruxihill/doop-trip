@@ -9,21 +9,50 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f1eb;color:#1a1a1a;line-height:1.5}
-.hero{background:#111;color:#fff;padding:3rem 2.5rem 2rem}
+
+/* ── Hero ── */
+.hero{background:#111 url('photos/banner.png') center/cover no-repeat;color:#fff;padding:3rem 2.5rem 2.5rem;position:relative;overflow:visible}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.82) 38%,rgba(0,0,0,.35) 100%);pointer-events:none;z-index:0}
+.hero>*{position:relative;z-index:1}
 .hero-eye{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#666;margin-bottom:.5rem}
 .hero h1{font-size:3rem;font-weight:700;letter-spacing:-.03em;line-height:1}
 .hero-sub{margin-top:.5rem;font-size:.95rem;color:#888}
 .hero-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:1.2rem}
 .hero-tag{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid #2a2a2a;color:#777}
-#map{width:100%;height:400px;border-bottom:1px solid #ddd8ce}
-.content{max-width:1120px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
-.sec-head{display:flex;align-items:center;gap:12px;margin:2.5rem 0 1.1rem}
+
+/* Hero photo pin */
+.hero-photo{position:absolute;right:2.5rem;bottom:-28px;z-index:20}
+.hero-photo img{width:120px;height:160px;object-fit:cover;object-position:center 30%;border-radius:4px;box-shadow:0 6px 24px rgba(0,0,0,.55);transform:rotate(3deg);display:block;border:3px solid #fff}
+
+/* ── Map tabs ── */
+.map-tabs{background:#111;padding:0 2.5rem .9rem;display:flex;gap:8px}
+.map-tab{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#555;padding:6px 16px;border-radius:20px;cursor:pointer;border:1px solid transparent;background:transparent;transition:all .15s}
+.map-tab.active{background:#fff;color:#111}
+.map-tab:hover:not(.active){color:#bbb}
+
+/* ── Maps ── */
+#overview-map{width:100%;height:430px;border-bottom:1px solid #ddd8ce}
+#road-map{width:100%;height:430px;border-bottom:1px solid #ddd8ce}
+
+/* ── Content ── */
+.content{max-width:1160px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+.sec-head{display:flex;align-items:center;gap:12px;margin:2.8rem 0 1.2rem;position:relative}
 .sec-head h2{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#888;white-space:nowrap}
 .sec-line{flex:1;height:1px;background:#ddd8ce}
+
+/* Section photo floats */
+.sec-photo{float:right;margin:0 0 .5rem 1.4rem;position:relative}
+.sec-photo img{display:block;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.3);border:3px solid #fff}
+.sec-photo.tilt-l img{transform:rotate(-4deg)}
+.sec-photo.tilt-r img{transform:rotate(3deg)}
+.clearfix::after{content:'';display:table;clear:both}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
 .card{background:#fff;border:1px solid #e5e0d8;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
 .card:hover{box-shadow:0 6px 28px rgba(0,0,0,.09);transform:translateY(-2px)}
-.carousel{position:relative;height:190px;overflow:hidden;background:#e8e3d8;flex-shrink:0}
+
+/* Carousel */
+.carousel{position:relative;height:185px;overflow:hidden;background:#e8e3d8;flex-shrink:0}
 .carousel-track{display:flex;height:100%;transition:transform .35s cubic-bezier(.4,0,.2,1)}
 .carousel-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;display:block}
 .placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem}
@@ -34,13 +63,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .indust-bg{background:linear-gradient(135deg,#e0e0de,#b8b8b4)}
 .ghost-bg{background:linear-gradient(135deg,#d0dfe8,#8eb8d4)}
 .mining-bg{background:linear-gradient(135deg,#dceacc,#a8c880)}
-.car-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.38);color:#fff;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:3;transition:background .12s}
+.raft-bg{background:linear-gradient(135deg,#c0d8f4,#3a88cc)}
+.sky-bg{background:linear-gradient(135deg,#d0e8fc,#60a8e0)}
+.bungee-bg{background:linear-gradient(135deg,#fce0b0,#e8781a)}
+.surf-bg{background:linear-gradient(135deg,#b8ece8,#1aada0)}
+.cave-bg{background:linear-gradient(135deg,#d8d0e8,#7060a8)}
+.climb-bg{background:linear-gradient(135deg,#e8dcc8,#b07840)}
+.zip-bg{background:linear-gradient(135deg,#d0f0d8,#28a060)}
+.para-bg{background:linear-gradient(135deg,#f8e8b8,#e0a820)}
+.gorge-bg{background:linear-gradient(135deg,#c8e8d8,#2a9060)}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.38);color:#fff;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:3;transition:background .12s}
 .car-btn:hover{background:rgba(0,0,0,.6)}
-.car-prev{left:7px}
-.car-next{right:7px}
+.car-prev{left:7px}.car-next{right:7px}
 .car-dots{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:3}
 .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:background .15s;border:none;padding:0}
 .dot.on{background:#fff}
+
+/* Card body */
 .card-body{padding:.9rem 1.1rem 1rem;display:flex;flex-direction:column;gap:7px;flex:1}
 .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .card-title{font-size:.95rem;font-weight:600;line-height:1.3;flex:1}
@@ -52,24 +91,57 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .b-indust{background:#ebebeb;color:#3a3a3a}
 .b-ghost{background:#d4eaf5;color:#0f4a6f}
 .b-mining{background:#e4f0d0;color:#3a5f0f}
+.b-adventure{background:#ffecd8;color:#c45a00}
 .card-meta{display:flex;flex-wrap:wrap;gap:5px;font-size:11px;color:#999}
-.card-meta span{display:flex;align-items:center;gap:3px}
 .card-desc{font-size:12.5px;line-height:1.65;color:#555;flex:1}
 .card-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px;padding-top:7px;border-top:1px solid #f0ece4}
 .btn-map{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;color:#333;text-decoration:none;background:#f4f1eb;border:1px solid #ddd8ce;border-radius:8px;padding:5px 11px;transition:background .12s}
 .btn-map:hover{background:#ece8e0}
 .pill{font-size:10.5px;font-weight:600;color:#fff;padding:3px 9px;border-radius:20px;white-space:nowrap}
-.pill-folk{background:#7b5dd4}
-.pill-music{background:#1a9e72}
-.pill-clash{background:#d43030}
+.pill-folk{background:#7b5dd4}.pill-music{background:#1a9e72}.pill-clash{background:#d43030}
 .tag-new{font-size:10px;color:#1a9e72}
 .tag-warn{font-size:10px;color:#c43030;display:flex;align-items:center;gap:3px}
-.note-box{margin-top:2.5rem;padding:1.2rem 1.4rem;background:#fff;border:1px solid #e5e0d8;border-radius:12px;font-size:12px;color:#888;line-height:1.7}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:1rem}
+
+/* ── Rating system ── */
+.ratings-wrap{border-top:1px solid #f0ece4;padding-top:8px;margin-top:4px;display:flex;flex-direction:column;gap:5px}
+.rating-row{display:flex;align-items:center;gap:4px}
+.rating-label{font-size:10.5px;font-weight:700;color:#777;min-width:48px}
+.r-nums{display:flex;gap:2px}
+.r-btn{width:20px;height:20px;border-radius:4px;border:1px solid #e8e3da;background:#f8f5f0;font-size:9.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#bbb;transition:all .1s;padding:0}
+.r-btn:hover:not(.r-sel-k):not(.r-sel-y){background:#ede8e0;color:#666;border-color:#ccc}
+.r-btn.r-sel-k{background:#7b5dd4;color:#fff;border-color:#7b5dd4}
+.r-btn.r-sel-y{background:#e8a020;color:#fff;border-color:#e8a020}
+.r-score{font-size:10px;font-weight:700;color:#ccc;margin-left:3px;min-width:30px}
+.r-score.sk{color:#7b5dd4}.r-score.sy{color:#e8a020}
+
+/* ── Road map table ── */
+.road-section{position:relative}
+.road-days{display:flex;flex-direction:column;border:1px solid #e5e0d8;border-radius:14px;overflow:hidden;background:#fff;margin-bottom:1.5rem}
+.road-day{display:grid;grid-template-columns:100px 1fr 80px;gap:12px;padding:.85rem 1.1rem;border-bottom:1px solid #f0ece4;align-items:start}
+.road-day:last-child{border-bottom:none}
+.rd-tag{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#bbb;padding-top:2px}
+.rd-tag.highlight{color:#c45a00}
+.rd-info strong{font-size:13px;display:block;margin-bottom:2px}
+.rd-info p{font-size:12px;color:#777;line-height:1.55;margin:0}
+.rd-camp{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;background:#e8f5e0;color:#3a7010;padding:2px 8px;border-radius:20px;margin-top:4px;font-weight:600}
+.rd-drive{text-align:right}
+.rd-km{font-size:12px;font-weight:700;color:#333;display:block}
+.rd-time{font-size:11px;color:#aaa;display:block}
+
+/* Hammock photo in road section */
+.hammock-float{float:right;margin:0 0 1rem 1.5rem}
+.hammock-float img{width:100px;height:145px;object-fit:cover;object-position:center 20%;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.3);border:3px solid #fff;transform:rotate(-3deg);display:block}
+
+/* Kiss / footer photo */
+.footer-photo-wrap{display:flex;justify-content:center;gap:1.5rem;margin:2rem 0 1rem;align-items:flex-end}
+.footer-photo-wrap img{display:block;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.28);border:3px solid #fff}
+
+.note-box{padding:1.2rem 1.4rem;background:#fff;border:1px solid #e5e0d8;border-radius:12px;font-size:12px;color:#888;line-height:1.7;margin-bottom:2rem}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1rem}
 .leg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#777}
 .leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-footer{text-align:center;font-size:11px;color:#ccc;padding:2rem 0}
-@media(max-width:600px){.hero h1{font-size:2.2rem}.grid{grid-template-columns:1fr}}
+footer{text-align:center;font-size:11px;color:#ccc;padding:1.5rem 0 2rem}
+@media(max-width:600px){.hero h1{font-size:2.2rem}.grid{grid-template-columns:1fr}.hero-photo{display:none}.road-day{grid-template-columns:70px 1fr;}.rd-drive{display:none}}
 </style>
 </head>
 <body>
@@ -77,363 +149,774 @@ footer{text-align:center;font-size:11px;color:#ccc;padding:2rem 0}
 <div class="hero">
   <p class="hero-eye">Van trip · Summer 2026</p>
   <h1>Doop<br>CZ → SK</h1>
-  <p class="hero-sub">Czech Republic & Slovakia · July 9–17, 2026</p>
+  <p class="hero-sub">Czech Republic & Slovakia · July 12–16, 2026 · Dub (Prachatice) → Košice</p>
   <div class="hero-tags">
     <span class="hero-tag">Van life</span>
     <span class="hero-tag">Folk festivals</span>
     <span class="hero-tag">Urbex</span>
     <span class="hero-tag">Cold War</span>
-    <span class="hero-tag">Industrial ruins</span>
-    <span class="hero-tag">Slovakia</span>
+    <span class="hero-tag">Rafting</span>
+    <span class="hero-tag">Skydiving</span>
+    <span class="hero-tag">Adventure</span>
+  </div>
+  <div class="hero-photo">
+    <img src="photos/couple-beach.jpg" alt="Kruxi & Yoshi">
   </div>
 </div>
 
-<div id="map"></div>
+<div class="map-tabs">
+  <button class="map-tab active" id="tab-overview" onclick="switchMap('overview')">🗺 Overview map</button>
+  <button class="map-tab" id="tab-road" onclick="switchMap('road')">🚐 Road trip map</button>
+</div>
+
+<div id="overview-map"></div>
+<div id="road-map"></div>
 
 <div class="content">
 
   <div class="legend">
     <span class="leg"><span class="leg-dot" style="background:#7b5dd4"></span>Folk festival</span>
-    <span class="leg"><span class="leg-dot" style="background:#1a9e72"></span>Music / industrial festival</span>
+    <span class="leg"><span class="leg-dot" style="background:#1a9e72"></span>Music festival</span>
     <span class="leg"><span class="leg-dot" style="background:#c47c0f"></span>Cold War / military</span>
     <span class="leg"><span class="leg-dot" style="background:#d43030"></span>Abandoned / industrial</span>
     <span class="leg"><span class="leg-dot" style="background:#0f4a6f"></span>Ghost town / ruins</span>
+    <span class="leg"><span class="leg-dot" style="background:#c45a00"></span>Adventure sports</span>
   </div>
 
   <div id="cards-root"></div>
 
-  <div class="note-box">
-    <strong style="color:#555">⚠ Access notes —</strong> Chemko Strážske: serious PCB contamination, perimeter only. Devínska Kobyla summit: officially restricted. Istrochem Bratislava: private brownfield. Korytnica Spa & Ralsko: freely walkable but technically unofficial. JAVOR 51: fully open as a ticketed museum (Saturdays, book ahead).
+  <!-- Road map section -->
+  <div class="road-section clearfix">
+    <div class="sec-head"><h2>🚐 5-day road trip — Jul 12–16</h2><div class="sec-line"></div></div>
+    <div class="hammock-float">
+      <img src="photos/hammock.jpg" alt="Hammock vibes">
+    </div>
+    <div class="road-days" id="road-days-table"></div>
+    <p style="font-size:11.5px;color:#aaa;line-height:1.65;margin-top:.8rem">
+      Camping spots are known van-friendly sites — always verify on <strong>park4night</strong> before arriving. Drive times are pure motorway estimates; add 30–50% for stops, exploration and festival chaos. Switch to the <strong>Road trip map</strong> tab above to see the full route with camp markers.
+    </p>
   </div>
 
-  <footer>Made with Claude Code · Doop Van Trip 2026 · Photos © Wikimedia Commons contributors</footer>
+  <div class="note-box" style="margin-top:2rem">
+    <strong style="color:#555">⚠ Access notes —</strong> Chemko Strážske: serious PCB contamination, perimeter only. Devínska Kobyla summit: officially restricted. Istrochem Bratislava: private brownfield. Korytnica Spa & Ralsko: freely walkable but technically unofficial. JAVOR 51: ticketed museum, Saturdays only — book ahead. Adventure activities: book skydiving &amp; bungee at least a week ahead in July.
+    <br><br>
+    <strong style="color:#555">🌭 Kruxi &amp; 🦆 Joshi ratings —</strong> Click any number on a card to rate it. Kruxi in purple, Joshi in amber. Saves instantly to your browser (localStorage) — no backend needed. Rate 8/10, reload the page, still 8/10.
+  </div>
+
+  <div class="footer-photo-wrap">
+    <img src="photos/yoshi-dock.jpg" alt="Yoshi at the dock"
+      style="width:105px;height:80px;object-fit:cover;object-position:center 40%;transform:rotate(-3deg) rotate(90deg) translateX(-12px);overflow:hidden">
+    <img src="photos/kiss.jpg" alt="Us"
+      style="width:100px;height:135px;object-fit:cover;object-position:center 25%;transform:rotate(2deg)">
+    <img src="photos/life-vests.jpg" alt="Life vests"
+      style="width:90px;height:115px;object-fit:cover;object-position:center 20%;transform:rotate(90deg) rotate(-2deg) translateX(-10px)">
+  </div>
+
+  <footer>Made with Claude Code · Doop Van Trip 2026 · Photos © Wikimedia Commons + personal archive</footer>
 </div>
 
+<!-- Add Activity FAB -->
+<button class="fab" onclick="openAddActivity()" title="Add an activity">＋</button>
+
+<!-- Add Activity Modal -->
+<div id="add-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9000;align-items:center;justify-content:center;padding:1rem">
+  <div style="background:#fff;border-radius:18px;padding:2rem;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem">
+      <h2 style="font-size:1.1rem;font-weight:700">Add an Activity</h2>
+      <button onclick="closeAddActivity()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:#aaa;line-height:1">×</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="af-group">
+        <label class="af-label">Title <span style="color:#d43030">*</span></label>
+        <input id="af-title" class="af-input" placeholder="e.g. Zipline at Dolní Morava">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+        <div class="af-group">
+          <label class="af-label">Category <span style="color:#d43030">*</span></label>
+          <select id="af-section" class="af-input">
+            <option value="">— pick one —</option>
+            <option value="cz-fest">🇨🇿 CZ — Folk / Music Festival</option>
+            <option value="cz-cold">🇨🇿 CZ — Abandoned &amp; Cold War</option>
+            <option value="cz-adventure">🇨🇿 CZ — Adventure Sports</option>
+            <option value="sk-fest">🇸🇰 SK — Folk / Music Festival</option>
+            <option value="sk-cold">🇸🇰 SK — Abandoned &amp; Cold War</option>
+            <option value="sk-adventure">🇸🇰 SK — Adventure Sports</option>
+          </select>
+        </div>
+        <div class="af-group">
+          <label class="af-label">Badge type</label>
+          <select id="af-badge" class="af-input">
+            <option>Folk</option><option>Music</option><option>Cold War</option>
+            <option>Nuclear bunker</option><option>WWII ruin</option><option>Soviet ruins</option>
+            <option>Ghost town</option><option>Industrial</option><option>Mining heritage</option>
+            <option>Ruin</option><option>Rafting</option><option>Skydiving</option>
+            <option>Bungee</option><option>Windsurfing</option><option>Wave surfing</option>
+            <option>Climbing</option><option>Via ferrata</option><option>Zipline</option>
+            <option>Caving</option><option>Paragliding</option><option>Gorge hiking</option>
+            <option selected>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="af-group">
+        <label class="af-label">Location name <span style="color:#d43030">*</span></label>
+        <input id="af-location" class="af-input" placeholder="e.g. Liptovský Mikuláš, Central Slovakia">
+      </div>
+      <div class="af-group">
+        <label class="af-label">Google Maps link <span style="color:#aaa;font-weight:400">(or leave empty — auto-generated from location)</span></label>
+        <input id="af-maps" class="af-input" type="url" placeholder="https://maps.google.com/?q=...">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+        <div class="af-group">
+          <label class="af-label">Date <span style="color:#aaa;font-weight:400">(optional)</span></label>
+          <input id="af-date" class="af-input" placeholder="e.g. July 14, 2026">
+        </div>
+        <div class="af-group">
+          <label class="af-label">Price <span style="color:#aaa;font-weight:400">(optional)</span></label>
+          <input id="af-price" class="af-input" placeholder="e.g. ~€25 pp / Free">
+        </div>
+      </div>
+      <div class="af-group">
+        <label class="af-label">Description</label>
+        <textarea id="af-desc" class="af-input" rows="3" placeholder="What's there to do, what to expect, tips…" style="resize:vertical"></textarea>
+      </div>
+      <div class="af-group">
+        <label class="af-label">Photo URL 1 <span style="color:#aaa;font-weight:400">(optional — Wikimedia Commons or direct image link)</span></label>
+        <input id="af-img1" class="af-input" type="url" placeholder="https://upload.wikimedia.org/…">
+      </div>
+      <div class="af-group">
+        <label class="af-label">Photo URL 2 <span style="color:#aaa;font-weight:400">(optional)</span></label>
+        <input id="af-img2" class="af-input" type="url" placeholder="https://…">
+      </div>
+      <button onclick="saveActivity()" style="background:#1a1a1a;color:#fff;border:none;padding:.85rem 1.5rem;border-radius:10px;font-size:.95rem;font-weight:600;cursor:pointer;margin-top:.5rem;transition:background .15s" onmouseover="this.style.background='#333'" onmouseout="this.style.background='#1a1a1a'">
+        Add to trip board ＋
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+.fab{position:fixed;bottom:2rem;right:2rem;width:56px;height:56px;border-radius:50%;background:#1a1a1a;color:#fff;font-size:1.7rem;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.35);z-index:8000;transition:background .15s,transform .15s;line-height:1;display:flex;align-items:center;justify-content:center}
+.fab:hover{background:#333;transform:scale(1.08)}
+.af-group{display:flex;flex-direction:column;gap:5px}
+.af-label{font-size:11.5px;font-weight:700;color:#666;letter-spacing:.03em}
+.af-input{border:1px solid #ddd8ce;border-radius:8px;padding:8px 11px;font-size:13px;font-family:inherit;outline:none;transition:border .12s;background:#faf8f4}
+.af-input:focus{border-color:#7b5dd4;background:#fff}
+</style>
+
 <script>
+// ═══════════════════════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════════════════════
 const STOPS = [
-  {
-    id:'klatovy', section:'cz-fest',
-    title:'Klatovy International Folklore Festival',
-    badge:'Folk', bc:'b-folk', bg:'folk-bg', emoji:'🎭',
-    date:'July 9, 2026', location:'Klatovy, West Bohemia', price:'Free',
-    desc:'15+ folklore dance performances from international groups in Klatovy\'s town square, celebrating Šumava regional traditions. Craft market and food stalls. Pair with JAVOR 51 nuclear bunker — only 30 km away.',
-    mapsUrl:'https://maps.google.com/?q=Klatovy+náměstí+Czech+Republic',
-    images:[
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Klatovy_%280040%29.jpg/960px-Klatovy_%280040%29.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Klatovy_%280045%29.jpg/960px-Klatovy_%280045%29.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Klatovy_%280048%29.jpg/960px-Klatovy_%280048%29.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Klatovy_%280049%29.jpg/960px-Klatovy_%280049%29.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Klatovy_%280050%29.jpg/960px-Klatovy_%280050%29.jpg'
-    ],
-    pill:'Jul 9', pillc:'pill-folk'
-  },
-  {
-    id:'borovany', section:'cz-fest',
-    title:'Borůvkobraní v Borovanech',
-    badge:'Folk', bc:'b-folk', bg:'folk-bg', emoji:'🫐',
-    date:'July 11–12, 2026', location:'Borovany, South Bohemia', price:'200 CZK (~€8)',
-    desc:'Annual blueberry harvest festival in the monastery courtyard — craft market, folk music, jesters, African drum workshops, knedlík eating competition, blueberry seedling sales. ~3 hrs.',
-    mapsUrl:'https://maps.google.com/?q=Borovany+klášter+Czech+Republic',
-    images:[],
-    pill:'Jul 11–12', pillc:'pill-clash', clash:'clashes with Bačovské dni'
-  },
-  {
-    id:'prague-folk', section:'cz-fest',
-    title:'Prague Folklore Days',
-    badge:'Folk', bc:'b-folk', bg:'folk-bg', emoji:'🎪',
-    date:'July 16–19, 2026', location:'Old Town Square, Prague', price:'Free',
-    desc:'The largest folk dance event in Central Europe — ~50 ensembles from Europe, Africa and Asia performing on outdoor stages in Old Town, ending with a grand costume parade.',
-    mapsUrl:'https://maps.google.com/?q=Prague+Old+Town+Square',
-    images:[],
-    pill:'Jul 16–19', pillc:'pill-folk', isnew:true
-  },
-  {
-    id:'ostrava', section:'cz-fest',
-    title:'Colours of Ostrava',
-    badge:'Music', bc:'b-music', bg:'music-bg', emoji:'🏭',
-    date:'July 15–18, 2026', location:'Dolní Vítkovice, Ostrava', price:'Ticketed',
-    desc:'International festival inside a decommissioned steelworks — 18 stages among gasometers, blast furnaces and smokestacks. Lorde, Twenty One Pilots, The Libertines, Moby. The venue alone is worth it.',
-    mapsUrl:'https://maps.google.com/?q=Dolní+Vítkovice+Ostrava',
-    images:[
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Bez_ladu_a_skladu_-_Colours_of_Ostrava_2025_1.jpg/960px-Bez_ladu_a_skladu_-_Colours_of_Ostrava_2025_1.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Bez_ladu_a_skladu_-_Colours_of_Ostrava_2025_2.jpg/960px-Bez_ladu_a_skladu_-_Colours_of_Ostrava_2025_2.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Colours_2005.jpg/960px-Colours_2005.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Colours_of_Ostrava_2009%2C_fronta_na_Ahn_Trio.jpg/960px-Colours_of_Ostrava_2009%2C_fronta_na_Ahn_Trio.jpg'
-    ],
-    pill:'Jul 15–18', pillc:'pill-music', isnew:true
-  },
-  {
-    id:'javor', section:'cz-cold',
-    title:'JAVOR 51 — Atom Museum',
-    badge:'Nuclear bunker', bc:'b-coldwar', bg:'coldwar-bg', emoji:'☢️',
-    date:null, location:'Near Míšov, West Bohemia', price:'Ticketed (Saturdays only)',
-    desc:'The most secret site in former Czechoslovakia — Soviet nuclear warhead bunker 1968–91, housing Scud, Luna and Tochka missile warheads capable of hitting West German cities. Now the only Monolith-type nuclear bunker open to the public on earth. 30 km from Klatovy.',
-    mapsUrl:'https://maps.google.com/?q=JAVOR+51+Mísov+Czech+Republic',
-    images:[],
-  },
-  {
-    id:'borovsko', section:'cz-cold',
-    title:'Borovsko Bridge — "Hitler\'s Bridge"',
-    badge:'WWII ruin', bc:'b-indust', bg:'indust-bg', emoji:'🌉',
-    date:null, location:'Near Borovsko, Central Bohemia', price:'Free',
-    desc:'Unfinished Nazi-era highway viaduct (~100m tall), begun 1939 as part of the Reichsautobahn Vienna–Breslau. Construction halted after the assassination of Reinhard Heydrich. Completed under communism, then abandoned. Since 1976, partially submerged in the Želivka Reservoir.',
-    mapsUrl:'https://maps.google.com/?q=Borovsko+Bridge+Czech+Republic',
-    images:[
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Borovsky_most.jpg/960px-Borovsky_most.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Borovsky_most_2.jpg/960px-Borovsky_most_2.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Borovsky_most_3.jpg/960px-Borovsky_most_3.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Star%C3%BD_d%C3%A1lni%C4%8Dn%C3%AD_most_p%C5%99es_%C3%BAdol%C3%AD_Sedlick%C3%A9ho_potoka_1.JPG/960px-Star%C3%BD_d%C3%A1lni%C4%8Dn%C3%AD_most_p%C5%99es_%C3%BAdol%C3%AD_Sedlick%C3%A9ho_potoka_1.JPG',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Star%C3%BD_d%C3%A1lni%C4%8Dn%C3%AD_most_p%C5%99es_%C3%BAdol%C3%AD_Sedlick%C3%A9ho_potoka_2.JPG/960px-Star%C3%BD_d%C3%A1lni%C4%8Dn%C3%AD_most_p%C5%99es_%C3%BAdol%C3%AD_Sedlick%C3%A9ho_potoka_2.JPG'
-    ]
-  },
-  {
-    id:'bozi-dar', section:'cz-cold',
-    title:'Boží Dar — Soviet Ghost Town, Milovice',
-    badge:'Soviet ruins', bc:'b-ghost', bg:'ghost-bg', emoji:'🏚',
-    date:null, location:'Milovice nad Labem, ~50km east of Prague', price:'Free',
-    desc:'A sealed Soviet city built after the 1968 invasion — home to ~100,000 soldiers and families, completely forbidden to Czechs. Soviets closed the local sewage plant to conceal their population. Last troops left 1991. Forest is now reclaiming the apartment blocks. Dog walkers still find munitions.',
-    mapsUrl:'https://maps.google.com/?q=Boží+Dar+Milovice+Czech+Republic',
-    images:[
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Old_residential_buildings_in_Bo%C5%BE%C3%AD_Dar%2C_Milovice_%28Nymburk_District%29%2C_Czech_Republic.jpg/960px-Old_residential_buildings_in_Bo%C5%BE%C3%AD_Dar%2C_Milovice_%28Nymburk_District%29%2C_Czech_Republic.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Abandoned_soldiers%27_club%2C_Topolov%C3%A1_street%2C_Milovice_01.jpg/960px-Abandoned_soldiers%27_club%2C_Topolov%C3%A1_street%2C_Milovice_01.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Abandoned_soldiers%27_club%2C_Topolov%C3%A1_street%2C_Milovice_02.jpg/960px-Abandoned_soldiers%27_club%2C_Topolov%C3%A1_street%2C_Milovice_02.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Abandoned_soldiers%27_club%2C_Topolov%C3%A1_street%2C_Milovice_03.jpg/960px-Abandoned_soldiers%27_club%2C_Topolov%C3%A1_street%2C_Milovice_03.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Ex-Soviet_housing_in_Milovice%2C_CZ.jpg/960px-Ex-Soviet_housing_in_Milovice%2C_CZ.jpg'
-    ]
-  },
-  {
-    id:'plouznice', section:'cz-cold',
-    title:'Sídliště Plouženice — Ralsko Zone',
-    badge:'Soviet ruins', bc:'b-ghost', bg:'ghost-bg', emoji:'🧱',
-    date:null, location:'Near Mimoň, North Bohemia', price:'Free',
-    desc:'Part of the vast Ralsko forbidden military zone — cleared of Czech civilians in 1950, occupied by Soviet forces until 1991. Soviet panelák blocks in forest, alongside vanished villages, ghost chapels and abandoned infrastructure. Part of the Zaniklé Ralsko heritage project.',
-    mapsUrl:'https://maps.google.com/?q=Sídliště+Plouženice+Ralsko',
-    images:[
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Panelakyralsko.jpg/960px-Panelakyralsko.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Abandoned_soldiers%27_club%2C_Topolov%C3%A1_street%2C_Milovice_04.jpg/960px-Abandoned_soldiers%27_club%2C_Topolov%C3%A1_street%2C_Milovice_04.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Inside_a_house_-_panoramio.jpg/960px-Inside_a_house_-_panoramio.jpg'
-    ]
-  },
-  {
-    id:'bacovske', section:'sk-fest',
-    title:'25. Bačovské dni',
-    badge:'Folk', bc:'b-folk', bg:'folk-bg', emoji:'🐑',
-    date:'July 11–12, 2026', location:'Malatiná, Orava region, Slovakia', price:'',
-    desc:'25th jubilee international shepherd (Vlach) culture festival under Presidential patronage. Lamb competition, sheep milk products, international folk ensembles, outdoor theatre, violin-making exhibition. Closing concert by Kandráčovci — Slovakia\'s most beloved folk band.',
-    mapsUrl:'https://maps.google.com/?q=Malatiná+Orava+Slovakia',
-    images:[],
-    pill:'Jul 11–12', pillc:'pill-clash', clash:'clashes with Borovany'
-  },
-  {
-    id:'devinska', section:'sk-cold',
-    title:'Devínska Kobyla — Missile Base',
-    badge:'Cold War', bc:'b-coldwar', bg:'coldwar-bg', emoji:'📡',
-    date:null, location:'Bratislava — highest peak (514m)', price:'Free (trails)',
-    desc:'The summit of Bratislava holds an abandoned Soviet anti-aircraft missile station (S-125M NEVA — 16 missiles, 20 buildings, 140 crew). Built 1979–83, abandoned 1996. Officially off-limits. Trails approach the peak with views into Austria.',
-    mapsUrl:'https://maps.google.com/?q=Former+anti-aircraft+missile+base+Devínska+Kobyla',
-    images:[
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Braunsberg_003.jpg/960px-Braunsberg_003.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Braunsberg.jpg/960px-Braunsberg.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Bratislava%2C_Dev%C3%ADn%2C_pohled_na_M%C4%8C_Dev%C3%ADn_II.jpg/960px-Bratislava%2C_Dev%C3%ADn%2C_pohled_na_M%C4%8C_Dev%C3%ADn_II.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Bratislava-Dev%C3%ADn_-_pohled_z_hradu_Dev%C3%ADn_na_sever_z%C3%A1stavby_m%C4%9Bstsk%C3%A9_%C4%8D%C3%A1sti.jpg/960px-Bratislava-Dev%C3%ADn_-_pohled_z_hradu_Dev%C3%ADn_na_sever_z%C3%A1stavby_m%C4%9Bstsk%C3%A9_%C4%8D%C3%A1sti.jpg'
-    ]
-  },
-  {
-    id:'istrochem', section:'sk-cold',
-    title:'Istrochem — Abandoned Chemical Plant',
-    badge:'Industrial', bc:'b-indust', bg:'indust-bg', emoji:'🏭',
-    date:null, location:'NE Bratislava · 48.183°N 17.148°E', price:'Private land',
-    desc:'120-hectare abandoned chemical plant — the largest brownfield in Bratislava. Originally a Nobel explosives factory, later producing industrial chemicals. Massive decaying architecture on the northeastern edge of the city.',
-    mapsUrl:'https://maps.google.com/?q=48.183,17.148',
-    images:[], isnew:true
-  },
-  {
-    id:'korytnica', section:'sk-cold',
-    title:'Korytnica Spa — Abandoned',
-    badge:'Ruin', bc:'b-ruin', bg:'ruin-bg', emoji:'🛁',
-    date:null, location:'Near Ružomberok, Central Slovakia', price:'Free (unofficial)',
-    desc:'Elegant Carpathian spa complex healing visitors since the 16th century, decaying since 2003. Multiple treatment buildings swallowed by forest. ~2 hrs to explore. Budget accommodation nearby at Vila Martin from ~€15/person. En route to Orava.',
-    mapsUrl:'https://maps.google.com/?q=Korytnica+Spa+Slovakia',
-    images:[
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Anciens_spas_de_Korytnica_Kupele.jpg/960px-Anciens_spas_de_Korytnica_Kupele.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Korytnica12Slovakia13.JPG/960px-Korytnica12Slovakia13.JPG',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Korytnica_NT4.jpg/960px-Korytnica_NT4.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Korytnica-k%C3%BApele_2NT4.jpg/960px-Korytnica-k%C3%BApele_2NT4.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Korytnica-k%C3%BApele_3NT4.jpg/960px-Korytnica-k%C3%BApele_3NT4.jpg'
-    ], isnew:true
-  },
-  {
-    id:'banska', section:'sk-cold',
-    title:'Banská Štiavnica Mining Ruins',
-    badge:'Mining heritage', bc:'b-mining', bg:'mining-bg', emoji:'⛏',
-    date:null, location:'Central Slovakia · UNESCO', price:'Some tunnels ticketed',
-    desc:'Medieval silver-mining city with vast underground tunnel networks, ruined processing plants and flooded mine shafts. UNESCO World Heritage Site. Some tunnels open for tours, others wild. Striking mining-era architecture throughout the entire town.',
-    mapsUrl:'https://maps.google.com/?q=Banská+Štiavnica+Slovakia',
-    images:[
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Bansk%C3%A1_%C5%A0tiavnica_24_Slovakia_1.jpg/960px-Bansk%C3%A1_%C5%A0tiavnica_24_Slovakia_1.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bansk%C3%A1_%C5%A0tiavnica%2C_prepadlisko_na_%C5%BEile_Ter%C3%A9zia.jpg/960px-Bansk%C3%A1_%C5%A0tiavnica%2C_prepadlisko_na_%C5%BEile_Ter%C3%A9zia.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Nov%C3%A1_%C5%A1achta_2016.jpg/960px-Nov%C3%A1_%C5%A1achta_2016.jpg',
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Nov%C3%A1_%C5%A1achta_z_Kalv%C3%A1rie_2016.jpg/960px-Nov%C3%A1_%C5%A1achta_z_Kalv%C3%A1rie_2016.jpg'
-    ], isnew:true
-  },
-  {
-    id:'medeny', section:'sk-cold',
-    title:'Medený Hámor — Copper Works',
-    badge:'Industrial', bc:'b-indust', bg:'indust-bg', emoji:'🔨',
-    date:null, location:'Banská Bystrica, Central Slovakia', price:'Free',
-    desc:'Abandoned copper-hammering industrial heritage site on the edge of Banská Bystrica. Caught between active ruin and partial restoration — photogenic valley setting with crumbling mill buildings along the stream. Combine with Banská Štiavnica on the same day.',
-    mapsUrl:'https://maps.google.com/?q=Medený+Hámor+Banská+Bystrica',
-    images:[], isnew:true
-  },
-  {
-    id:'starina', section:'sk-cold',
-    title:'Starina Reservoir Ghost Villages',
-    badge:'Submerged ruins', bc:'b-ghost', bg:'ghost-bg', emoji:'🌊',
-    date:null, location:'Northeast Slovakia', price:'Free',
-    desc:'Multiple villages cleared and flooded for a drinking-water reservoir. In dry summers, ruins surface: cemeteries, foundations, church walls emerging from the water. One of the most haunting landscape sights in Slovakia — bring a drone.',
-    mapsUrl:'https://maps.google.com/?q=Starina+Reservoir+Slovakia',
-    images:[], isnew:true
-  },
-  {
-    id:'chemko', section:'sk-cold',
-    title:'Chemko Strážske — PCB Factory',
-    badge:'Industrial', bc:'b-indust', bg:'indust-bg', emoji:'☣️',
-    date:null, location:'Strážske, East Slovakia · 48.87°N 21.82°E', price:'Perimeter only',
-    desc:'Chemical factory that produced PCBs until 1984, contaminating East Slovakia\'s rivers and the Zemplínska šírava reservoir. Visually striking brutalist complex. Perimeter only — the contamination is serious. Near Starina in East Slovakia.',
-    mapsUrl:'https://maps.google.com/?q=48.87,21.82',
-    images:[], isnew:true
-  }
+
+  // ── CZ FESTIVALS ──────────────────────────────────────────────────────
+  {id:'klatovy',section:'cz-fest',title:'Klatovy International Folklore Festival',badge:'Folk',bc:'b-folk',bg:'folk-bg',emoji:'🎭',
+   date:'July 12, 2026',location:'Klatovy, West Bohemia',price:'Free',
+   desc:'15+ folklore dance performances in Klatovy\'s historic town square — international groups from across Europe celebrating Šumava traditions. Craft market and food stalls. Only 30 km from JAVOR 51 nuclear bunker.',
+   mapsUrl:'https://maps.google.com/?q=Klatovy+náměstí+Czech+Republic',
+   images:['https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Klatovy_%280040%29.jpg/960px-Klatovy_%280040%29.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Klatovy_%280045%29.jpg/960px-Klatovy_%280045%29.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Klatovy_%280048%29.jpg/960px-Klatovy_%280048%29.jpg'],
+   pill:'Jul 12',pillc:'pill-folk'},
+
+  {id:'ostrava',section:'cz-fest',title:'Colours of Ostrava',badge:'Music',bc:'b-music',bg:'music-bg',emoji:'🏭',
+   date:'July 15–18, 2026',location:'Dolní Vítkovice, Ostrava',price:'Ticketed',
+   desc:'International festival inside a decommissioned steelworks — 18 stages among gasometers, blast furnaces and smokestacks. The venue alone is worth the trip. Day-trip possible from Brno direction.',
+   mapsUrl:'https://maps.google.com/?q=Dolní+Vítkovice+Ostrava',
+   images:['https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Bez_ladu_a_skladu_-_Colours_of_Ostrava_2025_1.jpg/960px-Bez_ladu_a_skladu_-_Colours_of_Ostrava_2025_1.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Bez_ladu_a_skladu_-_Colours_of_Ostrava_2025_2.jpg/960px-Bez_ladu_a_skladu_-_Colours_of_Ostrava_2025_2.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Colours_2005.jpg/960px-Colours_2005.jpg'],
+   pill:'Jul 15–18',pillc:'pill-music'},
+
+  // ── CZ ABANDONED & COLD WAR ───────────────────────────────────────────
+  {id:'javor',section:'cz-cold',title:'JAVOR 51 — Atom Museum',badge:'Nuclear bunker',bc:'b-coldwar',bg:'coldwar-bg',emoji:'☢️',
+   date:null,location:'Near Míšov, West Bohemia',price:'Ticketed (Saturdays only)',
+   desc:'The most secret site in former Czechoslovakia — Soviet nuclear warhead bunker 1968–91, housing Scud, Luna and Tochka missiles capable of hitting West German cities. Now the only Monolith-type nuclear bunker open to the public on earth. 30 km from Klatovy.',
+   mapsUrl:'https://maps.google.com/?q=JAVOR+51+Mísov+Czech+Republic',images:[]},
+
+  {id:'borovsko',section:'cz-cold',title:'Borovsko Bridge — Hitler\'s Viaduct',badge:'WWII ruin',bc:'b-indust',bg:'indust-bg',emoji:'🌉',
+   date:null,location:'Near Borovsko, Central Bohemia',price:'Free',
+   desc:'Unfinished Nazi-era highway viaduct (~100m tall), begun 1939 as part of the Reichsautobahn Vienna–Breslau. Halted after Heydrich\'s assassination. Partially submerged in the Želivka Reservoir since 1976.',
+   mapsUrl:'https://maps.google.com/?q=Borovsko+Bridge+Czech+Republic',
+   images:['https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Borovsky_most.jpg/960px-Borovsky_most.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Borovsky_most_2.jpg/960px-Borovsky_most_2.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Borovsky_most_3.jpg/960px-Borovsky_most_3.jpg']},
+
+  {id:'bozi-dar',section:'cz-cold',title:'Boží Dar — Soviet Ghost Town, Milovice',badge:'Soviet ruins',bc:'b-ghost',bg:'ghost-bg',emoji:'🏚',
+   date:null,location:'Milovice nad Labem, ~50km east of Prague',price:'Free',
+   desc:'A sealed Soviet city built after the 1968 invasion — home to ~100,000 soldiers and families, completely forbidden to Czechs. Last troops left 1991. Forest is now reclaiming the apartment blocks.',
+   mapsUrl:'https://maps.google.com/?q=Boží+Dar+Milovice+Czech+Republic',
+   images:['https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Old_residential_buildings_in_Bo%C5%BE%C3%AD_Dar%2C_Milovice_%28Nymburk_District%29%2C_Czech_Republic.jpg/960px-Old_residential_buildings_in_Bo%C5%BE%C3%AD_Dar%2C_Milovice_%28Nymburk_District%29%2C_Czech_Republic.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Abandoned_soldiers%27_club%2C_Topolov%C3%A1_street%2C_Milovice_01.jpg/960px-Abandoned_soldiers%27_club%2C_Topolov%C3%A1_street%2C_Milovice_01.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Ex-Soviet_housing_in_Milovice%2C_CZ.jpg/960px-Ex-Soviet_housing_in_Milovice%2C_CZ.jpg']},
+
+  {id:'plouznice',section:'cz-cold',title:'Sídliště Plouženice — Ralsko Zone',badge:'Soviet ruins',bc:'b-ghost',bg:'ghost-bg',emoji:'🧱',
+   date:null,location:'Near Mimoň, North Bohemia',price:'Free',
+   desc:'Part of the vast Ralsko forbidden military zone — cleared of Czech civilians in 1950, occupied by Soviet forces until 1991. Panelák blocks in forest, vanished villages, ghost chapels. Zaniklé Ralsko heritage project.',
+   mapsUrl:'https://maps.google.com/?q=Sídliště+Plouženice+Ralsko',
+   images:['https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Panelakyralsko.jpg/960px-Panelakyralsko.jpg']},
+
+  // ── CZ ADVENTURE ──────────────────────────────────────────────────────
+  {id:'vltava-rafting',section:'cz-adventure',title:'Vltava River Rafting — Šumava',badge:'Rafting',bc:'b-adventure',bg:'raft-bg',emoji:'🛶',
+   date:null,location:'Vyšší Brod → Písek, South Bohemia',price:'~€30–60 / day',
+   desc:'Classic Czech summer — rent a raft at Vyšší Brod (1 hr from Dub!) and drift downstream through Šumava forests, medieval weirs and past Český Krumlov. 1–5 day trips, campsites every 10–20 km. Completely beginner-friendly flat water.',
+   mapsUrl:'https://maps.google.com/?q=Vyšší+Brod+raft+rental+Vltava',images:[]},
+
+  {id:'berounka-rafting',section:'cz-adventure',title:'Berounka River Rafting — Prague Day Trip',badge:'Rafting',bc:'b-adventure',bg:'raft-bg',emoji:'🛶',
+   date:null,location:'Křivoklát → Beroun, Central Bohemia',price:'~€25–45 / day',
+   desc:'Wilder than the Vltava — the Berounka flows through deep forested gorges past Křivoklát Castle. Grade I–II rapids, great for a half-day blitz from Prague. Rental available at Skryje, Křivoklát, and Beroun. Combines with Borovsko Bridge on the same day.',
+   mapsUrl:'https://maps.google.com/?q=Berounka+river+rafting+Křivoklát',images:[]},
+
+  {id:'tandem-skydive-cz',section:'cz-adventure',title:'Tandem Skydive — Lázně Bohdaneč',badge:'Skydiving',bc:'b-adventure',bg:'sky-bg',emoji:'🪂',
+   date:null,location:'Lázně Bohdaneč airfield, near Pardubice',price:'~€150–200 pp',
+   desc:'Jump strapped to an instructor from 4,000m — 60 seconds free fall at 200 km/h, then glide under canopy over the Elbe lowlands. Lázně Bohdaneč is the most active Czech drop zone. Also operates from Sazená near Prague. Book a week ahead in July.',
+   mapsUrl:'https://maps.google.com/?q=Lázně+Bohdaneč+skydiving',images:[]},
+
+  {id:'bungee-cz',section:'cz-adventure',title:'Bungee Jump — Prague / Highland Viaducts',badge:'Bungee',bc:'b-adventure',bg:'bungee-bg',emoji:'⬇️',
+   date:null,location:'Prague & Bohemian highlands',price:'~€50–80 pp',
+   desc:'Titan Bungee runs summer crane events in Prague (~60m). For something more dramatic: the Novina railway viaduct in North Bohemia is used by specialist operators — a gothic industrial setting with real height. Check current operators online.',
+   mapsUrl:'https://maps.google.com/?q=bungee+jumping+Prague',images:[]},
+
+  {id:'windsurfing-machovo',section:'cz-adventure',title:'Windsurfing — Máchovo jezero',badge:'Windsurfing',bc:'b-adventure',bg:'surf-bg',emoji:'🏄',
+   date:null,location:'Máchovo jezero, North Bohemia',price:'Rental ~€20–40 / hr',
+   desc:'Bohemia\'s prime windsurfing lake — reliable afternoon breeze, flat water, and rental shops on the south shore. Combines naturally with the Plouženice/Ralsko ghost zone (15 km away). Also great for SUP and kitesurfing.',
+   mapsUrl:'https://maps.google.com/?q=Máchovo+jezero+windsurfing',images:[]},
+
+  {id:'windsurfing-lipno',section:'cz-adventure',title:'Windsurfing & SUP — Lipno Reservoir',badge:'Windsurfing',bc:'b-adventure',bg:'surf-bg',emoji:'🏄',
+   date:null,location:'Lipno nad Vltavou, South Bohemia',price:'Rental ~€20–45 / hr',
+   desc:'The largest reservoir in CZ — 48 km long, open Šumava winds, multiple rental centres. Great for windsurfing, kitesurfing and SUP. Perfectly on-route from Dub (Prachatice) — Lipno is literally the next valley east. Also has a ski slope repurposed as a summer bike park.',
+   mapsUrl:'https://maps.google.com/?q=Lipno+reservoir+windsurfing',images:[]},
+
+  {id:'adrsbach',section:'cz-adventure',title:'Adršpach Rock City — Climbing & Via Ferrata',badge:'Climbing',bc:'b-adventure',bg:'climb-bg',emoji:'🧗',
+   date:null,location:'Adršpach-Teplice Rocks, East Bohemia',price:'Entry €5 + guide',
+   desc:'A forest of 70m sandstone needles in Northeast Bohemia — arguably the most beautiful climbing landscape in Central Europe. Sport climbing, traditional routes, and a via ferrata circuit for beginners. Also stunning as a pure walk-through. Near the Polish border, feasible detour on the Ostrava leg.',
+   mapsUrl:'https://maps.google.com/?q=Adršpach+rocks+climbing',
+   images:[
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Adrspass_rocks.jpg/960px-Adrspass_rocks.jpg',
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Adrspasske_skaly_01.jpg/960px-Adrspasske_skaly_01.jpg'
+   ]},
+
+  {id:'dolni-morava-zip',section:'cz-adventure',title:'Dolní Morava — Longest Zipline in CZ',badge:'Zipline',bc:'b-adventure',bg:'zip-bg',emoji:'💨',
+   date:null,location:'Dolní Morava, Olomouc Region',price:'~€25–40 pp',
+   desc:'The Sky Bridge 721 (longest pedestrian suspension bridge in the world) and a 2.1km zipline at 95 km/h in the Králický Sněžník mountains. Also has via ferrata and a treewalk. On the Ostrava road — easy detour off the D35.',
+   mapsUrl:'https://maps.google.com/?q=Dolní+Morava+zipline+Sky+Bridge',
+   images:[
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Sky_Bridge_721_%28Doln%C3%AD_Morava%29.jpg/960px-Sky_Bridge_721_%28Doln%C3%AD_Morava%29.jpg',
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Dolni_Morava_skybridge721.jpg/960px-Dolni_Morava_skybridge721.jpg'
+   ]},
+
+  {id:'macocha',section:'cz-adventure',title:'Macocha Abyss — Moravian Karst Caving',badge:'Caving',bc:'b-adventure',bg:'cave-bg',emoji:'🕳️',
+   date:null,location:'Blansko, South Moravia',price:'~€15–25 boat tour',
+   desc:'A 138m deep collapse doline — drop into the Punkva cave system by boat through underground rivers and stalactite halls, then emerge at the bottom of the abyss looking straight up 138m. One of the most dramatic cave experiences in Europe. On the Ostrava route via Brno.',
+   mapsUrl:'https://maps.google.com/?q=Macocha+abyss+Punkva+caves',
+   images:[
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Propast_Macocha.jpg/960px-Propast_Macocha.jpg',
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Macocha_2.jpg/960px-Macocha_2.jpg',
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Czech_Republic_-_Moravian_Karst_-_Punkevni_caves.jpg/960px-Czech_Republic_-_Moravian_Karst_-_Punkevni_caves.jpg'
+   ]},
+
+  {id:'paragliding-beskydy',section:'cz-adventure',title:'Paragliding — Beskydy / Lysá hora',badge:'Paragliding',bc:'b-adventure',bg:'para-bg',emoji:'🪁',
+   date:null,location:'Lysá hora, Beskydy mountains, near Ostrava',price:'~€80–120 tandem',
+   desc:'Tandem paragliding off Lysá hora (1323m) — the highest peak in the Czech Beskydy range, with sweeping views into Moravia, Slovakia and Poland on a clear day. Multiple operators run tandem flights from the summit. Walk-in bookings often possible. Literally next to Ostrava.',
+   mapsUrl:'https://maps.google.com/?q=paragliding+Lysá+hora+Beskydy',images:[]},
+
+  // ── SK FESTIVALS ──────────────────────────────────────────────────────
+  {id:'bacovske',section:'sk-fest',title:'25. Bačovské dni',badge:'Folk',bc:'b-folk',bg:'folk-bg',emoji:'🐑',
+   date:'July 11–12, 2026',location:'Malatiná, Orava region, Slovakia',price:'',
+   desc:'25th jubilee international shepherd (Vlach) culture festival. Lamb competition, sheep milk products, folk ensembles, outdoor theatre. Closing concert by Kandráčovci — Slovakia\'s most beloved folk band. Note: date falls just before the trip starts — worth a stretch.',
+   mapsUrl:'https://maps.google.com/?q=Malatiná+Orava+Slovakia',
+   images:[],pill:'Jul 11–12',pillc:'pill-folk'},
+
+  // ── SK ABANDONED & COLD WAR ───────────────────────────────────────────
+  {id:'devinska',section:'sk-cold',title:'Devínska Kobyla — Missile Base',badge:'Cold War',bc:'b-coldwar',bg:'coldwar-bg',emoji:'📡',
+   date:null,location:'Bratislava — highest peak (514m)',price:'Free (trails)',
+   desc:'Abandoned Soviet anti-aircraft missile station (S-125M NEVA — 16 missiles, 140 crew). Built 1979–83, abandoned 1996. Trails approach the peak with views into Austria. Officially off-limits but widely visited.',
+   mapsUrl:'https://maps.google.com/?q=Former+anti-aircraft+missile+base+Devínska+Kobyla',
+   images:['https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Braunsberg_003.jpg/960px-Braunsberg_003.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Braunsberg.jpg/960px-Braunsberg.jpg']},
+
+  {id:'istrochem',section:'sk-cold',title:'Istrochem — Abandoned Chemical Plant',badge:'Industrial',bc:'b-indust',bg:'indust-bg',emoji:'🏭',
+   date:null,location:'NE Bratislava · 48.183°N 17.148°E',price:'Private land',
+   desc:'120-hectare abandoned chemical plant — the largest brownfield in Bratislava. Originally a Nobel explosives factory. Massive decaying industrial architecture on the city\'s northeastern edge.',
+   mapsUrl:'https://maps.google.com/?q=48.183,17.148',images:[]},
+
+  {id:'korytnica',section:'sk-cold',title:'Korytnica Spa — Abandoned',badge:'Ruin',bc:'b-ruin',bg:'ruin-bg',emoji:'🛁',
+   date:null,location:'Near Ružomberok, Central Slovakia',price:'Free (unofficial)',
+   desc:'Elegant Carpathian spa complex healing visitors since the 16th century, decaying since 2003. Multiple treatment buildings swallowed by forest. ~2 hrs to explore. En route from Bratislava to Liptov.',
+   mapsUrl:'https://maps.google.com/?q=Korytnica+Spa+Slovakia',
+   images:['https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Anciens_spas_de_Korytnica_Kupele.jpg/960px-Anciens_spas_de_Korytnica_Kupele.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Korytnica12Slovakia13.JPG/960px-Korytnica12Slovakia13.JPG','https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Korytnica_NT4.jpg/960px-Korytnica_NT4.jpg']},
+
+  {id:'banska',section:'sk-cold',title:'Banská Štiavnica Mining Ruins',badge:'Mining heritage',bc:'b-mining',bg:'mining-bg',emoji:'⛏',
+   date:null,location:'Central Slovakia · UNESCO',price:'Some tunnels ticketed',
+   desc:'Medieval silver-mining city with vast underground tunnel networks, ruined processing plants and flooded shafts. UNESCO World Heritage Site. Combine with Banská Bystrica (Medený Hámor) on the same day.',
+   mapsUrl:'https://maps.google.com/?q=Banská+Štiavnica+Slovakia',
+   images:['https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Bansk%C3%A1_%C5%A0tiavnica_24_Slovakia_1.jpg/960px-Bansk%C3%A1_%C5%A0tiavnica_24_Slovakia_1.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Bansk%C3%A1_%C5%A0tiavnica%2C_prepadlisko_na_%C5%BEile_Ter%C3%A9zia.jpg/960px-Bansk%C3%A1_%C5%A0tiavnica%2C_prepadlisko_na_%C5%BEile_Ter%C3%A9zia.jpg']},
+
+  {id:'starina',section:'sk-cold',title:'Starina Reservoir — Ghost Villages',badge:'Submerged ruins',bc:'b-ghost',bg:'ghost-bg',emoji:'🌊',
+   date:null,location:'Northeast Slovakia',price:'Free',
+   desc:'Multiple villages cleared and flooded for a drinking-water reservoir. In dry summers, ruins surface: cemeteries, foundations, church walls. One of the most haunting landscape sights in Slovakia — bring a drone.',
+   mapsUrl:'https://maps.google.com/?q=Starina+Reservoir+Slovakia',images:[]},
+
+  {id:'chemko',section:'sk-cold',title:'Chemko Strážske — PCB Factory',badge:'Industrial',bc:'b-indust',bg:'indust-bg',emoji:'☣️',
+   date:null,location:'Strážske, East Slovakia · 48.87°N 21.82°E',price:'Perimeter only',
+   desc:'Chemical factory that produced PCBs until 1984, contaminating rivers and the Zemplínska šírava reservoir. Visually striking brutalist complex. Perimeter only — contamination is serious.',
+   mapsUrl:'https://maps.google.com/?q=48.87,21.82',images:[]},
+
+  // ── SK ADVENTURE ──────────────────────────────────────────────────────
+  {id:'dunajec-rafting',section:'sk-adventure',title:'Dunajec Gorge Rafting — Pieniny',badge:'Rafting',bc:'b-adventure',bg:'raft-bg',emoji:'🛶',
+   date:null,location:'Červený Kláštor, Pieniny NP (SK/PL border)',price:'~€15–25 pp',
+   desc:'Traditional wooden rafts poled by guides through a 9km limestone gorge on the Slovak-Polish border, walls rising 300m on both sides. Two hours on water, zero experience needed. The iconic Slovak river experience.',
+   mapsUrl:'https://maps.google.com/?q=Červený+Kláštor+rafting+Dunajec',
+   images:[
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Pieniny_flisacy.jpg/960px-Pieniny_flisacy.jpg',
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Pieniny_Dunajec.jpg/960px-Pieniny_Dunajec.jpg',
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Pieniny_przelom_Dunajca.jpg/960px-Pieniny_przelom_Dunajca.jpg'
+   ]},
+
+  {id:'vah-rafting',section:'sk-adventure',title:'Váh River Kayaking — Liptov',badge:'Rafting',bc:'b-adventure',bg:'raft-bg',emoji:'🛶',
+   date:null,location:'Liptovský Hrádok → Ružomberok, Central Slovakia',price:'~€25–45 / day',
+   desc:'The upper Váh through the Liptov valley — everything from gentle day paddles to grade II–III rapids. Rental at Liptovský Mikuláš and Ružomberok. Combine with Korytnica Spa and Liptov bungee for a full adventure day.',
+   mapsUrl:'https://maps.google.com/?q=kayak+rafting+Liptovský+Mikuláš+Váh',images:[]},
+
+  {id:'hron-rafting',section:'sk-adventure',title:'Hron River Rafting — Banská Bystrica',badge:'Rafting',bc:'b-adventure',bg:'raft-bg',emoji:'🛶',
+   date:null,location:'Horehronie region, Central Slovakia',price:'~€25–40 / day',
+   desc:'A third rafting option — the Hron river in the Horehronie valley flows through pristine mountain scenery between Banská Bystrica and Brezno. Calm enough for beginners but with character. Rental operators in Brezno. Combine with Banská Štiavnica on the same day.',
+   mapsUrl:'https://maps.google.com/?q=Hron+river+rafting+Brezno+Slovakia',images:[]},
+
+  {id:'tandem-skydive-sk',section:'sk-adventure',title:'Tandem Skydive — Nitra / Piešťany',badge:'Skydiving',bc:'b-adventure',bg:'sky-bg',emoji:'🪂',
+   date:null,location:'Nitra or Piešťany airfield, Western Slovakia',price:'~€150–180 pp',
+   desc:'Multiple Slovak drop zones run tandem jumps — Nitra and Piešťany both have programmes from 4,000m. Jump from 4,000m for ~60 sec of free fall. Both are between Bratislava and Banská Bystrica on the route east. Book ahead.',
+   mapsUrl:'https://maps.google.com/?q=tandem+skydiving+Nitra+Slovakia',images:[]},
+
+  {id:'bungee-sk',section:'sk-adventure',title:'Bungee + Canyon Swing — Liptov',badge:'Bungee',bc:'b-adventure',bg:'bungee-bg',emoji:'⬇️',
+   date:null,location:'Liptovský Mikuláš, Central Slovakia',price:'~€40–70 pp',
+   desc:'Liptovský Mikuláš is Slovakia\'s adventure capital — crane bungee, canyon swings, zip lines, and the massive Liptovská Mara reservoir. Easy one-hour detour between Banská Bystrica and Orava.',
+   mapsUrl:'https://maps.google.com/?q=adventure+sports+Liptovský+Mikuláš+bungee',images:[]},
+
+  {id:'cunovo-surf',section:'sk-adventure',title:'Standing Wave Surfing — Čunovo',badge:'Wave surfing',bc:'b-adventure',bg:'surf-bg',emoji:'🌊',
+   date:null,location:'Čunovo Whitewater Centre, 15 km south of Bratislava',price:'~€20–30 / session',
+   desc:'Built for the 1997 World Canoe Slalom Championships — a sustained standing wave on the Danube used for surfing, bodyboarding and kayak freestyle. Slovakia\'s Eisbach. Drop in on your way into or out of Bratislava.',
+   mapsUrl:'https://maps.google.com/?q=Čunovo+whitewater+canal+Bratislava',images:[]},
+
+  {id:'windsurfing-liptov',section:'sk-adventure',title:'Windsurfing — Liptovská Mara',badge:'Windsurfing',bc:'b-adventure',bg:'surf-bg',emoji:'🏄',
+   date:null,location:'Liptovská Mara reservoir, Central Slovakia',price:'Rental ~€25–40 / hr',
+   desc:'A huge mountain reservoir with open, reliable wind and a backdrop of the Western Tatras. Great for windsurfing, kitesurfing and SUP. Equipment hire available on the south shore. Camp next to the lake at Liptovský Trnovec.',
+   mapsUrl:'https://maps.google.com/?q=windsurfing+Liptovská+Mara+reservoir',images:[]},
+
+  {id:'windsurfing-senec',section:'sk-adventure',title:'Windsurfing — Senec Sunny Lakes',badge:'Windsurfing',bc:'b-adventure',bg:'surf-bg',emoji:'🏄',
+   date:null,location:'Senec, near Bratislava, Western Slovakia',price:'Rental ~€20–35 / hr',
+   desc:'Warm, calm thermal lakes 25 km east of Bratislava — ideal for beginners. Consistent wind, a full rental centre, and beach atmosphere. Drop-in friendly. Can be done same-day as Čunovo.',
+   mapsUrl:'https://maps.google.com/?q=windsurfing+Senec+sunny+lakes+Slovakia',images:[]},
+
+  {id:'slovakparadise',section:'sk-adventure',title:'Slovak Paradise — Suchá Belá Canyon',badge:'Gorge hiking',bc:'b-adventure',bg:'gorge-bg',emoji:'🏞️',
+   date:null,location:'Slovenský raj NP, near Spišská Nová Ves',price:'Entry ~€3',
+   desc:'The unmissable Slovak experience — wade, climb and scramble through a narrow limestone gorge with waterfalls, iron ladders fixed into the rock face, and wooden catwalks above surging pools. Suchá Belá is a 4.5km one-way circuit. Get there early in July — it gets busy. Near Košice.',
+   mapsUrl:'https://maps.google.com/?q=Suchá+Belá+gorge+Slovenský+raj',
+   images:[
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Sucha_bela_Slovak_paradise.jpg/960px-Sucha_bela_Slovak_paradise.jpg',
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Slovensky_raj_-_Sucha_Bela.jpg/960px-Slovensky_raj_-_Sucha_Bela.jpg',
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Slovensky_raj_national_park.jpg/960px-Slovensky_raj_national_park.jpg'
+   ]},
+
+  {id:'demanovska-cave',section:'sk-adventure',title:'Demänovská Ice Cave — Liptov',badge:'Caving',bc:'b-adventure',bg:'cave-bg',emoji:'🧊',
+   date:null,location:'Demänovská dolina, near Liptovský Mikuláš',price:'~€12–16',
+   desc:'One of Europe\'s most visited caves — enormous stalactite and ice formations in a multi-chamber system. Constant 0–4°C inside (bring a layer). Nearby: Demänovská Cave of Liberty for a longer tour. Part of the Liptov adventure cluster with bungee, rafting and windsurfing.',
+   mapsUrl:'https://maps.google.com/?q=Demänovská+ice+cave+Liptov',
+   images:[
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Demanovska_ladova_jaskyna.jpg/960px-Demanovska_ladova_jaskyna.jpg',
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Demanovska_cave.jpg/960px-Demanovska_cave.jpg'
+   ]},
+
+  {id:'vratna-viaferrata',section:'sk-adventure',title:'Vrátna Via Ferrata — Malá Fatra',badge:'Via ferrata',bc:'b-adventure',bg:'climb-bg',emoji:'🧗',
+   date:null,location:'Vrátna Valley, Malá Fatra NP, near Žilina',price:'Gear hire ~€15–25 pp',
+   desc:'A dramatic via ferrata route up the limestone walls of the Vrátna valley — iron rungs, cables and bridges through steep rock faces with jaw-dropping views. Multiple difficulty levels. Cable car back down. 1h from Žilina, on the Ostrava–Bratislava corridor.',
+   mapsUrl:'https://maps.google.com/?q=Vrátna+via+ferrata+Malá+Fatra',images:[]},
+
+  {id:'chopok-para',section:'sk-adventure',title:'Tandem Paragliding — Chopok / Jasná',badge:'Paragliding',bc:'b-adventure',bg:'para-bg',emoji:'🪁',
+   date:null,location:'Chopok summit (2024m), Low Tatras',price:'~€100–140 tandem',
+   desc:'Take the gondola to the Chopok summit and leap off with a tandem pilot — spectacular views of the Low Tatras, Liptov valley and Váh river from 2000m. Multiple operators based in Jasná ski resort. Best in clear morning weather.',
+   mapsUrl:'https://maps.google.com/?q=paragliding+Chopok+Jasná+Low+Tatras',images:[]},
+
+  {id:'sulov-climbing',section:'sk-adventure',title:'Sulov Rocks — Climbing',badge:'Climbing',bc:'b-adventure',bg:'climb-bg',emoji:'🧗',
+   date:null,location:'Súľov, Bytča district, NW Slovakia',price:'Free / guide optional',
+   desc:'Dramatic limestone towers and a ruined castle perched on sheer rock — both a scenic hike and a proper climbing destination (100+ routes, grade 4–8c). The village below has a tiny guesthouse. Perfectly on-route between Ostrava and Žilina/Bratislava.',
+   mapsUrl:'https://maps.google.com/?q=Súľov+rocks+climbing+Slovakia',
+   images:[
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Sulov_Slovakia.jpg/960px-Sulov_Slovakia.jpg',
+     'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Sulov_rocks_castle.jpg/960px-Sulov_rocks_castle.jpg'
+   ]}
 ];
 
 const SECTIONS = [
-  { key:'cz-fest',  label:'🇨🇿 Czech Republic — Festivals' },
-  { key:'cz-cold',  label:'🇨🇿 Czech Republic — Abandoned & Cold War' },
-  { key:'sk-fest',  label:'🇸🇰 Slovakia — Festivals' },
-  { key:'sk-cold',  label:'🇸🇰 Slovakia — Abandoned & Cold War' }
+  {key:'cz-fest',      label:'🇨🇿 Czech Republic — Festivals'},
+  {key:'cz-cold',      label:'🇨🇿 Czech Republic — Abandoned & Cold War'},
+  {key:'cz-adventure', label:'🇨🇿 Czech Republic — Adventure Sports'},
+  {key:'sk-fest',      label:'🇸🇰 Slovakia — Festivals'},
+  {key:'sk-cold',      label:'🇸🇰 Slovakia — Abandoned & Cold War'},
+  {key:'sk-adventure', label:'🇸🇰 Slovakia — Adventure Sports'}
 ];
 
-const state = {};
+// ── 5-day itinerary (Jul 12–16) ──────────────────────────────────────────
+const ROAD_DAYS = [
+  {tag:'Day 1 · Jul 12',from:'Dub (Prachatice)',to:'Lipno surf → Klatovy festival → JAVOR 51',km:110,time:'1h 30',
+   sleep:'Camping Lipno / Šumava riverside — van-friendly, ~€10–15',
+   note:'Start at Lipno reservoir for morning windsurfing or SUP. Klatovy Folklore Festival midday. JAVOR 51 nuclear bunker (Saturdays only — book!). Camp in Šumava.'},
+  {tag:'Day 2 · Jul 13',from:'Šumava',to:'Vltava Raft → Berounka → Prague ghost town',km:250,time:'3h',
+   sleep:'Camping Džbán — classic Prague campsite, 6 km from Old Town',
+   note:'Morning: raft the Vltava or Berounka (pick one). Afternoon: Borovsko Hitler bridge, then Boží Dar Soviet ghost town near Milovice. Camp in Prague.'},
+  {tag:'Day 3 · Jul 14',from:'Prague',to:'Adršpach rocks → Dolní Morava zip → Ostrava',km:360,time:'4h',
+   sleep:'Camp near Ostrava (Stříbrné jezero lake, ~€12) or Ostrava festival camping',
+   note:'Long drive northeast. Detour to Adršpach rock climbing / via ferrata. OR Dolní Morava Sky Bridge zipline (2.1km). Arrive Ostrava for Colours festival evening.'},
+  {tag:'Day 4 · Jul 15',from:'Ostrava',to:'Vrátna via ferrata → Bratislava → Čunovo surf',km:340,time:'3h 30',
+   sleep:'Camping Zlaté Piesky — Bratislava\'s lakeside campsite, ~€14',
+   note:'Enter Slovakia. Vrátna via ferrata in Malá Fatra (1h off-route but worth it). Bratislava: Čunovo standing wave surf, Devínska Kobyla missile base hike.'},
+  {tag:'Day 5 · Jul 16',from:'Bratislava',to:'Liptov adventures → Slovak Paradise → Košice',km:380,time:'4h',
+   sleep:'Košice — end of the road 🏁',
+   note:'Demänovská Ice Cave or bungee in Liptov. Dunajec gorge rafting near Červený Kláštor. Slovak Paradise (Suchá Belá gorge). Finish in Košice.'}
+];
 
-function slide(id, dir) {
-  const imgs = STOPS.find(s => s.id === id).images;
-  state[id] = ((state[id] || 0) + dir + imgs.length) % imgs.length;
-  update(id);
+// ═══════════════════════════════════════════════════════════════════════════
+// RATINGS (localStorage, no backend)
+// ═══════════════════════════════════════════════════════════════════════════
+function getRating(id, p) {
+  const v = localStorage.getItem('doop_' + p + '_' + id);
+  return v ? parseInt(v, 10) : 0;
+}
+function setRating(id, p, v) {
+  localStorage.setItem('doop_' + p + '_' + id, v);
+  refreshRating(id, p);
+}
+function refreshRating(id, p) {
+  const val = getRating(id, p);
+  const cont = document.getElementById('rn-' + p + '-' + id);
+  if (!cont) return;
+  cont.querySelectorAll('.r-btn').forEach(b => {
+    b.classList.remove('r-sel-k', 'r-sel-y');
+    if (parseInt(b.dataset.n) === val) b.classList.add(p === 'k' ? 'r-sel-k' : 'r-sel-y');
+  });
+  const sc = document.getElementById('rs-' + p + '-' + id);
+  if (sc) { sc.textContent = val ? val + '/10' : '—'; sc.className = 'r-score' + (val ? ' s' + p : ''); }
+}
+function ratingRow(id, p, label) {
+  const btns = Array.from({length:10}, (_,i) => i+1)
+    .map(n => `<button class="r-btn" data-n="${n}" onclick="setRating('${id}','${p}',${n})">${n}</button>`).join('');
+  return `<div class="rating-row"><span class="rating-label">${label}</span><div class="r-nums" id="rn-${p}-${id}">${btns}</div><span class="r-score" id="rs-${p}-${id}">—</span></div>`;
 }
 
-function goTo(id, i) { state[id] = i; update(id); }
-
-function update(id) {
-  const idx = state[id] || 0;
+// ═══════════════════════════════════════════════════════════════════════════
+// CAROUSEL
+// ═══════════════════════════════════════════════════════════════════════════
+const carState = {};
+function slide(id, dir) {
+  const imgs = STOPS.find(s => s.id === id).images;
+  carState[id] = ((carState[id] || 0) + dir + imgs.length) % imgs.length;
+  updateCar(id);
+}
+function goTo(id, i) { carState[id] = i; updateCar(id); }
+function updateCar(id) {
+  const idx = carState[id] || 0;
   const el = document.getElementById('card-' + id);
-  const track = el.querySelector('.carousel-track');
-  if (track) track.style.transform = 'translateX(-' + (idx * 100) + '%)';
+  if (!el) return;
+  const t = el.querySelector('.carousel-track');
+  if (t) t.style.transform = 'translateX(-' + (idx * 100) + '%)';
   el.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === idx));
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// CARD BUILDER
+// ═══════════════════════════════════════════════════════════════════════════
 function buildCard(s) {
   const hasImgs = s.images && s.images.length > 0;
   const multi = hasImgs && s.images.length > 1;
-
   const media = hasImgs
-    ? `<div class="carousel">
-        <div class="carousel-track">
-          ${s.images.map(u => `<img src="${u}" loading="lazy" alt="${s.title.replace(/"/g,'')}">`).join('')}
-        </div>
-        ${multi ? `
-          <button class="car-btn car-prev" onclick="slide('${s.id}',-1)" aria-label="Previous">&#8249;</button>
-          <button class="car-btn car-next" onclick="slide('${s.id}',1)" aria-label="Next">&#8250;</button>
-          <div class="car-dots">
-            ${s.images.map((_,i) => `<button class="dot${i===0?' on':''}" onclick="goTo('${s.id}',${i})" aria-label="Image ${i+1}"></button>`).join('')}
-          </div>` : ''}
-      </div>`
+    ? `<div class="carousel"><div class="carousel-track">${s.images.map(u=>`<img src="${u}" loading="lazy" alt="" onerror="imgErr(this,'${s.bg}','${s.emoji}')">`).join('')}</div>${multi?`<button class="car-btn car-prev" onclick="slide('${s.id}',-1)">&#8249;</button><button class="car-btn car-next" onclick="slide('${s.id}',1)">&#8250;</button><div class="car-dots">${s.images.map((_,i)=>`<button class="dot${i===0?' on':''}" onclick="goTo('${s.id}',${i})"></button>`).join('')}</div>`:''}</div>`
     : `<div class="carousel ${s.bg}"><div class="placeholder">${s.emoji}</div></div>`;
-
-  const pill = s.pill
-    ? `<span class="pill ${s.pillc}">${s.pill}</span>` : '';
-  const clash = s.clash
-    ? `<span class="tag-warn">⚠ ${s.clash}</span>` : '';
-  const isnew = s.isnew
-    ? `<span class="tag-new">★ new suggestion</span>` : '';
-
-  return `
-<div class="card" id="card-${s.id}">
-  ${media}
-  <div class="card-body">
-    <div class="card-top">
-      <span class="card-title">${s.title}</span>
-      <span class="badge ${s.bc}">${s.badge}</span>
-    </div>
-    <div class="card-meta">
-      ${s.date ? `<span>📅 ${s.date}</span>` : ''}
-      <span>📍 ${s.location}</span>
-      ${s.price ? `<span>🎟 ${s.price}</span>` : ''}
-    </div>
+  const pill  = s.pill  ? `<span class="pill ${s.pillc}">${s.pill}</span>` : '';
+  const clash = s.clash ? `<span class="tag-warn">⚠ ${s.clash}</span>` : '';
+  return `<div class="card" id="card-${s.id}">${media}<div class="card-body">
+    <div class="card-top"><span class="card-title">${s.title}</span><span class="badge ${s.bc}">${s.badge}</span></div>
+    <div class="card-meta">${s.date?`<span>📅 ${s.date}</span>`:''}<span>📍 ${s.location}</span>${s.price?`<span>🎟 ${s.price}</span>`:''}</div>
     <p class="card-desc">${s.desc}</p>
-    <div class="card-foot">
-      <a class="btn-map" href="${s.mapsUrl}" target="_blank">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-        Open in Maps
-      </a>
-      ${pill}${clash}${isnew}
-    </div>
-  </div>
-</div>`;
+    <div class="card-foot"><a class="btn-map" href="${s.mapsUrl}" target="_blank"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Open in Maps</a>${pill}${clash}</div>
+    <div class="ratings-wrap">${ratingRow(s.id,'k','🌭 Kruxi')}${ratingRow(s.id,'y','🦆 Joshi')}</div>
+  </div></div>`;
 }
 
-function render() {
+// ═══════════════════════════════════════════════════════════════════════════
+// RENDER CARDS
+// ═══════════════════════════════════════════════════════════════════════════
+function renderCards() {
   const root = document.getElementById('cards-root');
   let html = '';
   SECTIONS.forEach(sec => {
     const stops = STOPS.filter(s => s.section === sec.key);
     if (!stops.length) return;
-    html += `
-<div class="sec-head"><h2>${sec.label}</h2><div class="sec-line"></div></div>
-<div class="grid">${stops.map(buildCard).join('')}</div>`;
+    // Insert section photos
+    let sectionPhoto = '';
+    if (sec.key === 'cz-adventure') {
+      sectionPhoto = `<div class="sec-photo tilt-r" style="margin-top:-.5rem"><img src="photos/life-vests.jpg" style="width:90px;height:120px;object-fit:cover;object-position:center 15%;transform:rotate(90deg) rotate(3deg)"></div>`;
+    }
+    if (sec.key === 'sk-adventure') {
+      sectionPhoto = `<div class="sec-photo tilt-l"><img src="photos/yoshi-dock.jpg" style="width:90px;height:115px;object-fit:cover;object-position:center 30%;transform:rotate(-90deg) rotate(-4deg)"></div>`;
+    }
+    html += `<div class="sec-head"><h2>${sec.label}</h2><div class="sec-line"></div></div>${sectionPhoto}<div class="grid clearfix">${stops.map(buildCard).join('')}</div>`;
   });
   root.innerHTML = html;
+  STOPS.forEach(s => { refreshRating(s.id,'k'); refreshRating(s.id,'y'); });
 }
+renderCards();
 
-render();
+// ═══════════════════════════════════════════════════════════════════════════
+// ROAD DAYS TABLE
+// ═══════════════════════════════════════════════════════════════════════════
+document.getElementById('road-days-table').innerHTML = ROAD_DAYS.map((d,i) =>
+  `<div class="road-day">
+    <div class="rd-tag${i===4?' highlight':''}">${d.tag}</div>
+    <div class="rd-info"><strong>${d.from} → ${d.to}</strong><p>${d.note}</p>${d.sleep?`<span class="rd-camp">⛺ ${d.sleep}</span>`:''}</div>
+    <div class="rd-drive"><span class="rd-km">${d.km} km</span><span class="rd-time">${d.time} drive</span></div>
+  </div>`).join('');
 
-const map = L.map('map').setView([49.3, 17.5], 6);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
-  attribution:'&copy; OpenStreetMap &copy; CartoDB', maxZoom:19
-}).addTo(map);
-
-function mk(color, emoji) {
+// ═══════════════════════════════════════════════════════════════════════════
+// MAP HELPERS
+// ═══════════════════════════════════════════════════════════════════════════
+function mkIcon(color, emoji) {
   return L.divIcon({
-    html:`<div style="background:${color};width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.28);border:2px solid #fff;">${emoji}</div>`,
+    html: `<div style="background:${color};width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.3);border:2px solid #fff">${emoji}</div>`,
     className:'', iconSize:[32,32], iconAnchor:[16,16]
   });
 }
+function campIcon() {
+  return L.divIcon({
+    html:`<div style="background:#1a9e72;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25);border:2px solid #fff">⛺</div>`,
+    className:'', iconSize:[28,28], iconAnchor:[14,14]
+  });
+}
 
-const mapStops = [
-  {latlng:[49.3956,13.2953], icon:mk('#7b5dd4','🎭'), name:'Klatovy Folklore Festival', date:'Jul 9', url:'https://maps.google.com/?q=Klatovy+Czech+Republic'},
-  {latlng:[49.6263,13.7077], icon:mk('#c47c0f','☢'), name:'JAVOR 51 — Atom Museum', url:'https://maps.google.com/?q=JAVOR+51+Mísov'},
-  {latlng:[48.8962,14.6384], icon:mk('#7b5dd4','🫐'), name:'Borůvkobraní — Borovany', date:'Jul 11–12', url:'https://maps.google.com/?q=Borovany'},
-  {latlng:[49.6993,15.1017], icon:mk('#555','🌉'), name:'Borovsko Bridge', url:'https://maps.google.com/?q=Borovsko+Bridge'},
-  {latlng:[50.2420,14.9180], icon:mk('#0f4a6f','🏚'), name:'Boží Dar — Soviet Ghost Town', url:'https://maps.google.com/?q=Boží+Dar+Milovice'},
-  {latlng:[50.6294,14.7435], icon:mk('#0f4a6f','🧱'), name:'Sídliště Plouženice — Ralsko', url:'https://maps.google.com/?q=Plouženice+Ralsko'},
-  {latlng:[50.0875,14.4213], icon:mk('#7b5dd4','🎪'), name:'Prague Folklore Days', date:'Jul 16–19', url:'https://maps.google.com/?q=Prague+Old+Town+Square'},
-  {latlng:[49.8175,18.1622], icon:mk('#1a9e72','🏭'), name:'Colours of Ostrava', date:'Jul 15–18', url:'https://maps.google.com/?q=Dolní+Vítkovice+Ostrava'},
-  {latlng:[48.1850,16.9800], icon:mk('#c47c0f','📡'), name:'Devínska Kobyla — Missile Base', url:'https://maps.google.com/?q=Devínska+Kobyla'},
-  {latlng:[48.1830,17.1480], icon:mk('#555','🏭'), name:'Istrochem Bratislava', url:'https://maps.google.com/?q=48.183,17.148'},
-  {latlng:[48.8833,19.3000], icon:mk('#d43030','🛁'), name:'Korytnica Spa — Abandoned', url:'https://maps.google.com/?q=Korytnica+Spa+Slovakia'},
-  {latlng:[49.3500,19.3500], icon:mk('#7b5dd4','🐑'), name:'Bačovské dni — Malatiná', date:'Jul 11–12', url:'https://maps.google.com/?q=Malatiná+Orava'},
-  {latlng:[48.4600,18.8930], icon:mk('#3a5f0f','⛏'), name:'Banská Štiavnica Mining Ruins', url:'https://maps.google.com/?q=Banská+Štiavnica'},
-  {latlng:[48.7300,19.1700], icon:mk('#555','🔨'), name:'Medený Hámor — Copper Works', url:'https://maps.google.com/?q=Medený+Hámor+Banská+Bystrica'},
-  {latlng:[49.0500,22.0700], icon:mk('#0f4a6f','🌊'), name:'Starina Reservoir Ghost Villages', url:'https://maps.google.com/?q=Starina+Reservoir+Slovakia'},
-  {latlng:[48.8700,21.8200], icon:mk('#555','☣'), name:'Chemko Strážske — PCB Factory', url:'https://maps.google.com/?q=48.87,21.82'}
+// ═══════════════════════════════════════════════════════════════════════════
+// OVERVIEW MAP
+// ═══════════════════════════════════════════════════════════════════════════
+const OVERVIEW_MARKERS = [
+  // Festivals
+  {ll:[49.3956,13.2953],color:'#7b5dd4',emoji:'🎭',name:'Klatovy Folklore Festival',date:'Jul 12'},
+  {ll:[49.8175,18.1622],color:'#1a9e72',emoji:'🏭',name:'Colours of Ostrava',date:'Jul 15–18'},
+  {ll:[49.3500,19.3500],color:'#7b5dd4',emoji:'🐑',name:'Bačovské dni — Malatiná',date:'Jul 11–12'},
+  // CZ Cold War
+  {ll:[49.6263,13.7077],color:'#c47c0f',emoji:'☢',name:'JAVOR 51 — Atom Museum'},
+  {ll:[49.6993,15.1017],color:'#555',emoji:'🌉',name:'Borovsko Bridge'},
+  {ll:[50.2420,14.9180],color:'#0f4a6f',emoji:'🏚',name:'Boží Dar — Soviet Ghost Town'},
+  {ll:[50.6294,14.7435],color:'#0f4a6f',emoji:'🧱',name:'Plouženice — Ralsko'},
+  // SK Cold War
+  {ll:[48.1850,16.9800],color:'#c47c0f',emoji:'📡',name:'Devínska Kobyla — Missile Base'},
+  {ll:[48.1830,17.1480],color:'#555',emoji:'🏭',name:'Istrochem Bratislava'},
+  {ll:[48.8833,19.3000],color:'#d43030',emoji:'🛁',name:'Korytnica Spa — Abandoned'},
+  {ll:[48.4600,18.8930],color:'#3a5f0f',emoji:'⛏',name:'Banská Štiavnica Mining Ruins'},
+  {ll:[49.0500,22.0700],color:'#0f4a6f',emoji:'🌊',name:'Starina Reservoir Ghost Villages'},
+  {ll:[48.8700,21.8200],color:'#555',emoji:'☣',name:'Chemko Strážske'},
+  // CZ Adventure
+  {ll:[48.6200,14.2800],color:'#c45a00',emoji:'🛶',name:'Vltava Rafting — Vyšší Brod'},
+  {ll:[49.9500,13.8700],color:'#c45a00',emoji:'🛶',name:'Berounka Rafting — Křivoklát'},
+  {ll:[50.0700,15.7500],color:'#c45a00',emoji:'🪂',name:'Tandem Skydive — Lázně Bohdaneč'},
+  {ll:[50.0600,14.5500],color:'#c45a00',emoji:'⬇️',name:'Bungee — Prague'},
+  {ll:[50.5300,14.6600],color:'#c45a00',emoji:'🏄',name:'Windsurfing — Máchovo jezero'},
+  {ll:[48.6300,14.2100],color:'#c45a00',emoji:'🏄',name:'Windsurfing — Lipno Reservoir'},
+  {ll:[50.6260,16.3440],color:'#c45a00',emoji:'🧗',name:'Adršpach Rock Climbing'},
+  {ll:[50.1500,16.9800],color:'#c45a00',emoji:'💨',name:'Dolní Morava Zipline'},
+  {ll:[49.3700,16.7500],color:'#c45a00',emoji:'🕳️',name:'Macocha Abyss — Caving'},
+  {ll:[49.5500,18.4700],color:'#c45a00',emoji:'🪁',name:'Paragliding — Beskydy'},
+  // SK Adventure
+  {ll:[49.3750,20.4100],color:'#c45a00',emoji:'🛶',name:'Dunajec Gorge Rafting'},
+  {ll:[49.0500,19.5800],color:'#c45a00',emoji:'🛶',name:'Váh River Kayaking'},
+  {ll:[48.8500,19.5500],color:'#c45a00',emoji:'🛶',name:'Hron River Rafting'},
+  {ll:[48.3200,18.0800],color:'#c45a00',emoji:'🪂',name:'Tandem Skydive — Nitra'},
+  {ll:[49.0800,19.6200],color:'#c45a00',emoji:'⬇️',name:'Bungee — Liptov'},
+  {ll:[48.0200,17.1500],color:'#c45a00',emoji:'🌊',name:'Standing Wave — Čunovo'},
+  {ll:[49.0700,19.5500],color:'#c45a00',emoji:'🏄',name:'Windsurfing — Liptovská Mara'},
+  {ll:[48.2000,17.4000],color:'#c45a00',emoji:'🏄',name:'Windsurfing — Senec Lakes'},
+  {ll:[48.9200,20.4000],color:'#c45a00',emoji:'🏞️',name:'Slovak Paradise — Suchá Belá Canyon'},
+  {ll:[49.0100,19.5600],color:'#c45a00',emoji:'🧊',name:'Demänovská Ice Cave'},
+  {ll:[49.2200,18.9500],color:'#c45a00',emoji:'🧗',name:'Vrátna Via Ferrata'},
+  {ll:[49.0800,18.4500],color:'#c45a00',emoji:'🪁',name:'Paragliding — Chopok / Jasná'},
+  {ll:[49.1150,18.4100],color:'#c45a00',emoji:'🧗',name:'Súľov Rock Climbing'}
 ];
 
-mapStops.forEach(s => {
-  L.marker(s.latlng, {icon:s.icon}).addTo(map).bindPopup(
-    `<div style="font-family:-apple-system,sans-serif;min-width:170px">
-      <strong style="font-size:13px">${s.name}</strong>
-      ${s.date ? `<br><span style="font-size:11px;color:#888">${s.date}</span>` : ''}
-      <br><a href="${s.url}" target="_blank" style="font-size:11px;color:#7b5dd4">Open in Maps →</a>
-    </div>`
-  );
+let overviewMap = null;
+function initOverviewMap() {
+  if (overviewMap) return;
+  overviewMap = L.map('overview-map').setView([49.2, 17.8], 6);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution:'&copy; OpenStreetMap contributors &copy; CARTO', maxZoom:19
+  }).addTo(overviewMap);
+  OVERVIEW_MARKERS.forEach(m => {
+    L.marker(m.ll, {icon: mkIcon(m.color, m.emoji)}).addTo(overviewMap)
+      .bindPopup(`<div style="font-family:-apple-system,sans-serif;min-width:160px"><strong style="font-size:13px">${m.name}</strong>${m.date?`<br><span style="font-size:11px;color:#888">${m.date}</span>`:''}</div>`);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ROAD TRIP MAP
+// ═══════════════════════════════════════════════════════════════════════════
+const ROUTE_PATH = [
+  [49.077,14.016],  // Dub (Prachatice District)
+  [48.620,14.210],  // Lipno
+  [49.396,13.295],  // Klatovy
+  [49.627,13.708],  // JAVOR 51
+  [48.910,14.640],  // Borovany area
+  [49.700,15.100],  // Borovsko Bridge
+  [50.087,14.421],  // Prague
+  [50.242,14.918],  // Milovice
+  [50.626,16.344],  // Adršpach (optional leg N)
+  [49.550,18.470],  // Beskydy/Ostrava area
+  [49.818,18.162],  // Ostrava
+  [49.220,18.950],  // Vrátna / Malá Fatra
+  [48.185,16.980],  // Bratislava
+  [48.020,17.150],  // Čunovo
+  [48.320,18.080],  // Nitra
+  [48.460,18.893],  // Banská Štiavnica
+  [49.080,19.620],  // Liptov
+  [49.010,19.560],  // Demänovská
+  [49.375,20.410],  // Dunajec
+  [48.920,20.400],  // Slovak Paradise
+  [48.720,21.260]   // Košice
+];
+
+const CAMP_MARKERS = [
+  {ll:[48.63,14.21], name:'Camping Lipno — start', info:'Lipno reservoir waterfront. Van-friendly, ~€10–15/night.'},
+  {ll:[49.27,13.28], name:'Camping Šumava — Klatovy area', info:'Multiple Šumava NP riverside sites. ~€10–15.'},
+  {ll:[50.07,14.30], name:'Camping Džbán — Prague', info:'6 km from Old Town. ~€15–20 / van.'},
+  {ll:[49.98,18.05], name:'Camping Stříbrné jezero — Ostrava', info:'Lake camping near Ostrava. ~€12/night.'},
+  {ll:[48.07,17.17], name:'Camping Zlaté Piesky — Bratislava', info:'Bratislava\'s iconic lakeside site. ~€14/night.'},
+  {ll:[49.09,19.55], name:'Camping Liptovský Trnovec', info:'Popular van/camper spot on Liptovská Mara. ~€12–18.'},
+  {ll:[48.72,21.26], name:'Košice — end', info:'End of the road. Multiple parkings in Košice old town.'}
+];
+
+const DAY_LABELS = [
+  {ll:[49.077,14.016], label:'START · Dub'},
+  {ll:[49.396,13.295], label:'Day 1'},
+  {ll:[50.087,14.421], label:'Day 2 · Prague'},
+  {ll:[49.818,18.162], label:'Day 3 · Ostrava'},
+  {ll:[48.185,16.980], label:'Day 4 · Bratislava'},
+  {ll:[49.080,19.620], label:'Day 5 · Liptov'},
+  {ll:[48.720,21.260], label:'FINISH · Košice'}
+];
+
+let roadMap = null;
+function initRoadMap() {
+  if (roadMap) return;
+  roadMap = L.map('road-map').setView([49.0, 17.8], 6);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution:'&copy; OpenStreetMap contributors &copy; CARTO', maxZoom:19
+  }).addTo(roadMap);
+  // Route line
+  L.polyline(ROUTE_PATH, {color:'#c45a00', weight:3.5, opacity:.75, dashArray:'7,5'}).addTo(roadMap);
+  // Camp markers
+  CAMP_MARKERS.forEach(c => {
+    L.marker(c.ll, {icon: campIcon()}).addTo(roadMap)
+      .bindPopup(`<div style="font-family:-apple-system,sans-serif;min-width:190px"><strong style="font-size:13px">⛺ ${c.name}</strong><br><span style="font-size:11.5px;color:#555">${c.info}</span><br><em style="font-size:10px;color:#aaa">Verify on park4night before arriving</em></div>`);
+  });
+  // Day labels
+  DAY_LABELS.forEach(d => {
+    L.marker(d.ll, {icon: L.divIcon({
+      html:`<div style="background:#1a1a1a;color:#fff;font-size:9px;font-weight:700;padding:3px 7px;border-radius:10px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.4)">${d.label}</div>`,
+      className:'', iconAnchor:[0,8]
+    })}).addTo(roadMap);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// MAP TAB SWITCHER
+// ═══════════════════════════════════════════════════════════════════════════
+function switchMap(which) {
+  const ov = document.getElementById('overview-map');
+  const rd = document.getElementById('road-map');
+  const t1 = document.getElementById('tab-overview');
+  const t2 = document.getElementById('tab-road');
+  if (which === 'overview') {
+    ov.style.display = 'block'; rd.style.display = 'none';
+    t1.classList.add('active'); t2.classList.remove('active');
+    if (overviewMap) setTimeout(() => overviewMap.invalidateSize(), 50);
+  } else {
+    ov.style.display = 'none'; rd.style.display = 'block';
+    t1.classList.remove('active'); t2.classList.add('active');
+    initRoadMap();
+    setTimeout(() => roadMap && roadMap.invalidateSize(), 100);
+  }
+}
+
+// ── Image error fallback ──────────────────────────────────────────────────
+function imgErr(img, bg, emoji) {
+  img.style.display = 'none';
+  const track = img.closest('.carousel-track');
+  if (!track) return;
+  const vis = Array.from(track.querySelectorAll('img')).filter(i => i.style.display !== 'none');
+  if (vis.length === 0) {
+    const car = track.closest('.carousel');
+    car.className = 'carousel ' + bg;
+    car.innerHTML = '<div class="placeholder">' + emoji + '</div>';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// ADD ACTIVITY FORM
+// ═══════════════════════════════════════════════════════════════════════════
+const CATEGORIES = [
+  {key:'cz-fest',      label:'🇨🇿 CZ — Folk / Music Festival'},
+  {key:'cz-cold',      label:'🇨🇿 CZ — Abandoned & Cold War'},
+  {key:'cz-adventure', label:'🇨🇿 CZ — Adventure Sports'},
+  {key:'sk-fest',      label:'🇸🇰 SK — Folk / Music Festival'},
+  {key:'sk-cold',      label:'🇸🇰 SK — Abandoned & Cold War'},
+  {key:'sk-adventure', label:'🇸🇰 SK — Adventure Sports'}
+];
+const BADGE_OPTS = ['Folk','Music','Cold War','Nuclear bunker','WWII ruin','Soviet ruins','Ghost town','Industrial','Mining heritage','Ruin','Rafting','Skydiving','Bungee','Windsurfing','Wave surfing','Climbing','Via ferrata','Zipline','Caving','Paragliding','Gorge hiking','Other'];
+const BADGE_COLOR = {Folk:'b-folk',Music:'b-music','Cold War':'b-coldwar','Nuclear bunker':'b-coldwar','WWII ruin':'b-indust','Soviet ruins':'b-ghost','Ghost town':'b-ghost',Industrial:'b-indust','Mining heritage':'b-mining',Ruin:'b-ruin',Rafting:'b-adventure',Skydiving:'b-adventure',Bungee:'b-adventure',Windsurfing:'b-adventure','Wave surfing':'b-adventure',Climbing:'b-adventure','Via ferrata':'b-adventure',Zipline:'b-adventure',Caving:'b-adventure',Paragliding:'b-adventure','Gorge hiking':'b-adventure',Other:'b-indust'};
+const BADGE_BG   = {Folk:'folk-bg',Music:'music-bg','Cold War':'coldwar-bg','Nuclear bunker':'coldwar-bg','WWII ruin':'indust-bg','Soviet ruins':'ghost-bg','Ghost town':'ghost-bg',Industrial:'indust-bg','Mining heritage':'mining-bg',Ruin:'ruin-bg',Rafting:'raft-bg',Skydiving:'sky-bg',Bungee:'bungee-bg',Windsurfing:'surf-bg','Wave surfing':'surf-bg',Climbing:'climb-bg','Via ferrata':'climb-bg',Zipline:'zip-bg',Caving:'cave-bg',Paragliding:'para-bg','Gorge hiking':'gorge-bg',Other:'indust-bg'};
+const EMOJI_MAP  = {Folk:'🎭',Music:'🎸','Cold War':'📡','Nuclear bunker':'☢️','WWII ruin':'🌉','Soviet ruins':'🏚','Ghost town':'👻',Industrial:'🏭','Mining heritage':'⛏',Ruin:'🛁',Rafting:'🛶',Skydiving:'🪂',Bungee:'⬇️',Windsurfing:'🏄','Wave surfing':'🌊',Climbing:'🧗','Via ferrata':'🧗',Zipline:'💨',Caving:'🕳️',Paragliding:'🪁','Gorge hiking':'🏞️',Other:'📍'};
+
+function openAddActivity() {
+  document.getElementById('add-modal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeAddActivity() {
+  document.getElementById('add-modal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function saveActivity() {
+  const get = id => document.getElementById('af-' + id).value.trim();
+  const title    = get('title');
+  const section  = get('section');
+  const badge    = get('badge');
+  const location = get('location');
+  const mapsUrl  = get('maps') || ('https://maps.google.com/?q=' + encodeURIComponent(location));
+  const date     = get('date');
+  const price    = get('price');
+  const desc     = get('desc');
+  const img1     = get('img1');
+  const img2     = get('img2');
+  if (!title || !section || !location) { alert('Please fill in Title, Category and Location.'); return; }
+  const id = 'custom-' + Date.now();
+  const stop = {
+    id, section, title, badge: badge||'Other',
+    bc: BADGE_COLOR[badge]||'b-indust',
+    bg: BADGE_BG[badge]||'indust-bg',
+    emoji: EMOJI_MAP[badge]||'📍',
+    date: date||null, location, price, desc: desc||'Custom activity.',
+    mapsUrl,
+    images: [img1, img2].filter(Boolean)
+  };
+  // Save to localStorage
+  const saved = JSON.parse(localStorage.getItem('doop_custom')||'[]');
+  saved.push(stop);
+  localStorage.setItem('doop_custom', JSON.stringify(saved));
+  // Add to STOPS array and re-render
+  STOPS.push(stop);
+  renderCards();
+  closeAddActivity();
+  // Scroll to the new card
+  setTimeout(() => { const el = document.getElementById('card-' + id); if (el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 200);
+}
+
+function loadCustomActivities() {
+  const saved = JSON.parse(localStorage.getItem('doop_custom')||'[]');
+  saved.forEach(s => { if (!STOPS.find(x => x.id === s.id)) STOPS.push(s); });
+}
+
+// Init overview map on page load, hide road-map via JS (not CSS) so display:block always works
+window.addEventListener('load', function() {
+  loadCustomActivities();
+  document.getElementById('road-map').style.display = 'none';
+  initOverviewMap();
+  renderCards();
 });
 </script>
 </body>
